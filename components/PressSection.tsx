@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { asset } from "@/lib/assets";
 import { useState } from "react";
 import { PR } from "@/lib/data";
 
@@ -25,14 +26,14 @@ export default function PressSection() {
             const ext = isImg ? {} : { target: "_blank", rel: "noopener" };
             return (
               <article key={p.t}>
-                <a className={cls} href={isImg ? `/${p.u}` : p.u} onClick={onClick} {...ext}>
-                  {p.im ? <img src={`/th/${p.im}.webp`} alt={p.m} loading="lazy" /> : <span>{p.ty}</span>}
+                <a className={cls} href={isImg ? asset(`/${p.u}`) : p.u} onClick={onClick} {...ext}>
+                  {p.im ? <img src={asset(`/th/${p.im}.webp`)} alt={p.m} loading="lazy" /> : <span>{p.ty}</span>}
                 </a>
                 <div>
                   <span className="ty">{p.ty}{p.d ? ` · ${p.d}` : ""}</span>
                   <h3>{p.t}</h3>
                   <p>{p.m}. {p.x}</p>
-                  <a href={isImg ? `/${p.u}` : p.u} onClick={onClick} {...ext}>{p.a}</a>
+                  <a href={isImg ? asset(`/${p.u}`) : p.u} onClick={onClick} {...ext}>{p.a}</a>
                 </div>
               </article>
             );
@@ -41,7 +42,7 @@ export default function PressSection() {
       </div>
       {zoom && (
         <div className="plb" onClick={() => setZoom(null)}>
-          <img src={`/${zoom}`} alt="" />
+          <img src={asset(`/${zoom}`)} alt="" />
           <button aria-label="Fermer">×</button>
         </div>
       )}

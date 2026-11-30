@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# médias : hébergés sur R2 (pnpm assets:upload), gardés en local pour le développement
+/public/img
+/public/th
+/public/video
+
+# le modèle d'environnement, lui, est versionné
+!.env.example

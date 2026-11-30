@@ -1,30 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HORÉA
 
-## Getting Started
+Site de l'artiste plasticienne HORÉA : Next.js (App Router), Tailwind, pnpm.
 
-First, run the development server:
+## Démarrer
 
 ```bash
+pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Médias
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Les images et la vidéo ne sont pas dans le dépôt : elles sont hébergées sur Cloudflare R2.
 
-## Learn More
+- Bucket : `inrealart-images`
+- Dossier : `AGENCE-SERVICES/Horea/site` (sous-dossiers `img/`, `th/`, `video/`)
+- Variable `NEXT_PUBLIC_ASSETS_URL` : URL publique de ce dossier (voir `.env.example`). Sans elle, le site cherche les médias en local, dans `public/`.
 
-To learn more about Next.js, take a look at the following resources:
+### Envoyer les médias
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Installer [rclone](https://rclone.org/install/), puis créer une clé API R2 (Cloudflare, R2, *Manage API tokens*, droit *Object Read & Write* limité au bucket).
+2. Déclarer le remote une fois : `rclone config` (type `s3`, provider `Cloudflare`, nom `r2`, avec la clé et l'endpoint `https://<account-id>.r2.cloudflarestorage.com`).
+3. Lancer :
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm assets:upload
+```
 
-## Deploy on Vercel
+rclone n'envoie que les fichiers nouveaux ou modifiés. Toute image est au format webp (le svg est accepté).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Commits
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Un hook `commit-msg` (dossier `.githooks`, activé par `pnpm install`) contrôle les messages de commit.

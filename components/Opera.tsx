@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { asset } from "@/lib/assets";
 import { byId, OPERA_IDS } from "@/lib/data";
 
 export default function Opera() {
@@ -14,7 +15,7 @@ export default function Opera() {
             const w = byId[id];
             return (
               <figure key={id} data-w={id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
-                <img src={`/th/${id}.webp`} alt={`${w.t}, Opéra national du Rhin`} loading="lazy" />
+                <img src={asset(`/th/${id}.webp`)} alt={`${w.t}, Opéra national du Rhin`} loading="lazy" />
                 <figcaption>
                   <i>{w.t}</i>Impression<br />sur Dibond miroir or<br />
                   <span className="dim">{w.d}</span><br />

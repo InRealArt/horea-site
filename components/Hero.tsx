@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { asset } from "@/lib/assets";
 import { byId, WALL_IDS } from "@/lib/data";
 
 export default function Hero() {
@@ -6,7 +7,7 @@ export default function Hero() {
     <section className="hero" aria-label="Accueil">
       <div className="heroin">
         <figure className="herophoto">
-          <img src="/img/portrait.webp" alt="Portrait d’HORÉA en tablier d’atelier, dans une cour de Strasbourg" width={1166} height={1474} />
+          <img src={asset("/img/portrait.webp")} alt="Portrait d’HORÉA en tablier d’atelier, dans une cour de Strasbourg" width={1166} height={1474} />
           <figcaption>HORÉA<br />Peinture, photographie, sculpture</figcaption>
         </figure>
         <div className="herotxt">
@@ -18,7 +19,7 @@ export default function Hero() {
       <div className="wall" id="wall">
         {WALL_IDS.map((id) => (
           <figure key={id} data-w={id}>
-            <img src={`/th/${id}.webp`} alt={`${byId[id].t}, ${byId[id].m}`} />
+            <img src={asset(`/th/${id}.webp`)} alt={`${byId[id].t}, ${byId[id].m}`} />
             <figcaption>{byId[id].t}</figcaption>
           </figure>
         ))}

@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { asset } from "@/lib/assets";
 import { useEffect, useRef } from "react";
 
 /** Image « héritage » dimensionnée sur la hauteur du bloc d'adresse. */
@@ -56,7 +57,7 @@ export default function ContactInfo() {
           <span>E-commerce : <a href="https://www.alsace-rebelle.com">alsace-rebelle.com</a></span>
         </div>
       </div>
-      <img className="cheritage" src="/img/horea-heritage.webp" alt="HORÉA artiste &amp; l’Héritage, la cour de l’atelier-galerie" loading="lazy" />
+      <img className="cheritage" src={asset("/img/horea-heritage.webp")} alt="HORÉA artiste &amp; l’Héritage, la cour de l’atelier-galerie" loading="lazy" />
     </div>
   );
 }

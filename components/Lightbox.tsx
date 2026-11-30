@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { asset } from "@/lib/assets";
 import { useEffect, useRef, useState } from "react";
 import { byId, SER, SERTXT } from "@/lib/data";
 
@@ -50,7 +51,7 @@ export default function Lightbox() {
       <button className="close" aria-label="Fermer" onClick={() => setId(null)}>×</button>
       {w && (
         <div className="lb">
-          <img src={`/img/${w.id}.webp`} alt={`${w.t}, ${w.m}`} />
+          <img src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} />
           <div className="txt">
             <p className="note" style={{ margin: 0 }}>{SER[w.s]}</p>
             <h2 style={{ fontSize: 40 }}>{w.t}</h2>

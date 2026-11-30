@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { asset } from "@/lib/assets";
 import type { CSSProperties } from "react";
 import { byId, GR, RT, SALLES, SER, SERTXT, W, type Work } from "@/lib/data";
 
@@ -14,7 +15,7 @@ const rows = (a: Work[]): Work[][] => {
 function Fig({ w }: { w: Work }) {
   return (
     <figure className="work" data-w={w.id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
-      <img src={`/th/${w.id}.webp`} alt={`${w.t}, ${w.m}`} loading="lazy" />
+      <img src={asset(`/th/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} loading="lazy" />
       <figcaption>
         <i>{w.t}</i>
         <span>

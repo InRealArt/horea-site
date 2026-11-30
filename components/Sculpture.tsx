@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { asset } from "@/lib/assets";
 import type { CSSProperties } from "react";
 import { SCULPT_ROWS } from "@/lib/data";
 
@@ -6,7 +7,7 @@ const ALT = "Ballerines, l’Échappé des Cathédrales, sculpture en métal de 
 
 export default function Sculpture() {
   return (
-    <section className="band" id="sculpture">
+    <section className="band" id="sculpture" style={{ "--rosace": `url(${asset("/img/rosace-petale.webp")})` } as CSSProperties}>
       <div className="in">
         <div className="schead">
           <div className="head" style={{ marginBottom: 0 }}><h2>Sculpture</h2></div>
@@ -17,8 +18,8 @@ export default function Sculpture() {
           </p>
         </div>
         <div className="steaser">
-          <video controls playsInline preload="metadata" poster="/video/horea-teaser.webp">
-            <source src="/video/horea-teaser.mp4" type="video/mp4" />
+          <video controls playsInline preload="metadata" poster={asset("/video/horea-teaser.webp")}>
+            <source src={asset("/video/horea-teaser.mp4")} type="video/mp4" />
           </video>
         </div>
         <p className="note" style={{ margin: "4px 0 0", maxWidth: "none", textAlign: "right", fontSize: 12, lineHeight: 1.2 }}>@pulsemedia</p>
@@ -26,7 +27,7 @@ export default function Sculpture() {
           {SCULPT_ROWS.map((row, i) => (
             <div className="srow" key={i}>
               {row.map((im) => (
-                <img key={im.src} className={im.v ? "v" : undefined} src={`/th/${im.src}.webp`} alt={im.alt ?? ALT} loading="lazy" style={{ flex: im.flex } as CSSProperties} />
+                <img key={im.src} className={im.v ? "v" : undefined} src={asset(`/th/${im.src}.webp`)} alt={im.alt ?? ALT} loading="lazy" style={{ flex: im.flex } as CSSProperties} />
               ))}
             </div>
           ))}

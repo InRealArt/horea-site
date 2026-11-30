@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Envoie les médias (public/img, public/th, public/video) vers le bucket R2.
+# Prérequis : rclone, avec un remote S3 nommé "r2" pointant sur Cloudflare R2 (voir README, section Médias).
+# Les identifiants restent dans la configuration de rclone : ils ne sont jamais dans le dépôt.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Valeurs lues dans .env si présent, sinon valeurs par défaut du projet.
+if [ -f .env ]; then set -a; . ./.env; set +a; fi
+REMOTE="${R2_REMOTE:-r2}"
+BUCKET="${R2_BUCKET:-inrealart-images}"
+PREFIX="${R2_PREFIX:-AGENCE-SERVICES/Horea/site}"
+
+command -v rclone >/dev/null || { echo "rclone n'est pas installé : https://rclone.org/install/" >&2; exit 1; }
+
+for dir in img th video; do
+  [ -d "public/$dir" ] || { echo "public/$dir est absent, rien à envoyer pour ce dossier" >&2; continue; }
+  echo "→ $dir vers $REMOTE:$BUCKET/$PREFIX/$dir"
+  rclone copy "public/$dir" "$REMOTE:$BUCKET/$PREFIX/$dir" \
+    --progress --transfers 8 --s3-no-check-bucket \
+    --header-upload "Cache-Control: public, max-age=604800"
+done
+echo "Terminé. URL publique des médias : <URL publique du bucket>/$PREFIX"
