@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { dims } from "@/lib/image-sizes";
 import { asset } from "@/lib/assets";
 import { byId, WALL_IDS } from "@/lib/data";
 
@@ -19,7 +20,7 @@ export default function Hero() {
       <div className="wall" id="wall">
         {WALL_IDS.map((id) => (
           <figure key={id} data-w={id}>
-            <img src={asset(`/th/${id}.webp`)} alt={`${byId[id].t}, ${byId[id].m}`} />
+            <img src={asset(`/th/${id}.webp`)} alt={`${byId[id].t}, ${byId[id].m}`} {...dims(`th/${id}`)} />
             <figcaption>{byId[id].t}</figcaption>
           </figure>
         ))}

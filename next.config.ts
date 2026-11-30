@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
+import { createSecurityHeaders } from "./lib/security-headers";
+
+// Les médias sont servis par le bucket R2 : son origine doit être autorisée pour les images et la vidéo.
+const mediaOrigin = process.env.NEXT_PUBLIC_ASSETS_URL ? new URL(process.env.NEXT_PUBLIC_ASSETS_URL).origin : undefined;
+const securityHeaders = createSecurityHeaders({
+  development: process.env.NODE_ENV === "development",
+  imgSrc: mediaOrigin ? [mediaOrigin] : [],
+  mediaSrc: mediaOrigin ? [mediaOrigin] : [],
+});
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +19,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
   },
 };
 

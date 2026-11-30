@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { dims } from "@/lib/image-sizes";
 import { SplitText } from "@/components/motion/SplitText";
 import { Reveal } from "@/components/motion/Reveal";
 import { asset } from "@/lib/assets";
@@ -16,13 +17,15 @@ export default function Opera() {
           {OPERA_IDS.map((id, i) => {
             const w = byId[id];
             return (
-              <Reveal as="figure" key={id} delay={i * 0.08} data-w={id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
-                <img src={asset(`/th/${id}.webp`)} alt={`${w.t}, Opéra national du Rhin`} loading="lazy" />
-                <figcaption>
-                  <i>{w.t}</i>Impression<br />sur Dibond miroir or<br />
-                  <span className="dim">{w.d}</span><br />
-                  <span style={{ whiteSpace: "nowrap" }}>{w.sub}</span>
-                </figcaption>
+              <Reveal as="figure" key={id} delay={i * 0.08}>
+                <button type="button" className="work-btn" data-w={id}>
+                  <img src={asset(`/th/${id}.webp`)} alt={`${w.t}, Opéra national du Rhin`} loading="lazy" {...dims(`th/${id}`)} />
+                  <span className="cap">
+                    <i>{w.t}</i>Impression<br />sur Dibond miroir or<br />
+                    <span className="dim">{w.d}</span><br />
+                    <span style={{ whiteSpace: "nowrap" }}>{w.sub}</span>
+                  </span>
+                </button>
               </Reveal>
             );
           })}

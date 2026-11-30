@@ -5,6 +5,8 @@ import { FORMS, W } from "@/lib/data";
 
 const MAIL = "horeagalerie@gmail.com";
 
+const AUTOCOMPLETE: Record<string, string> = {"nom":"name","email":"email","tel":"tel","ville":"address-level2","structure":"organization"};
+
 export default function Contact() {
   const [tab, setTab] = useState("acq");
   const [pre, setPre] = useState("");
@@ -107,7 +109,7 @@ export default function Contact() {
                         {W.map((w, i) => <option key={i}>{w.t}</option>)}
                       </select>
                     ) : (
-                      <input id={fid} name={id} type={type} required={!!req} />
+                      <input id={fid} name={id} type={type} required={!!req} autoComplete={AUTOCOMPLETE[id]} />
                     )}
                   </label>
                 );

@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { dims } from "@/lib/image-sizes";
 import { asset } from "@/lib/assets";
 import { useEffect, useRef } from "react";
 
@@ -48,7 +49,7 @@ export default function ContactInfo() {
         <p style={{ margin: "22px 0 0", lineHeight: 1.6 }}>
           <b style={{ fontWeight: 500 }}>Atelier-Galerie HORÉA</b><br />
           11 rue des Juifs, 67000 Strasbourg<br />
-          <span style={{ color: "#8a7a5c" }}>Sur rendez-vous</span>
+          <span style={{ color: "var(--gold)" }}>Sur rendez-vous</span>
         </p>
         <div className="links">
           <span>E-mail : <a href="mailto:horeagalerie@gmail.com">horeagalerie@gmail.com</a></span>
@@ -57,7 +58,7 @@ export default function ContactInfo() {
           <span>E-commerce : <a href="https://www.alsace-rebelle.com">alsace-rebelle.com</a></span>
         </div>
       </div>
-      <img className="cheritage" src={asset("/img/horea-heritage.webp")} alt="HORÉA artiste &amp; l’Héritage, la cour de l’atelier-galerie" loading="lazy" />
+      <img className="cheritage" src={asset("/img/horea-heritage.webp")} {...dims("img/horea-heritage")} alt="HORÉA artiste &amp; l’Héritage, la cour de l’atelier-galerie" loading="lazy" />
     </div>
   );
 }

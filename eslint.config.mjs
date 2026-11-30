@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Dossiers de travail, pas du code du site.
+    ".remember/**",
+    ".site/**",
   ]),
 ]);
 

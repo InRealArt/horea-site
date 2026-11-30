@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { dims } from "@/lib/image-sizes";
 import { SplitText } from "@/components/motion/SplitText";
 import { Reveal } from "@/components/motion/Reveal";
 import { asset } from "@/lib/assets";
@@ -29,7 +30,7 @@ export default function PressSection() {
             return (
               <Reveal as="article" key={p.t} delay={(idx % 2) * 0.08}>
                 <a className={cls} href={isImg ? asset(`/${p.u}`) : p.u} onClick={onClick} {...ext}>
-                  {p.im ? <img src={asset(`/th/${p.im}.webp`)} alt={p.m} loading="lazy" /> : <span>{p.ty}</span>}
+                  {p.im ? <img src={asset(`/th/${p.im}.webp`)} alt={p.m} loading="lazy" {...dims(`th/${p.im}`)} /> : <span>{p.ty}</span>}
                 </a>
                 <div>
                   <span className="ty">{p.ty}{p.d ? ` · ${p.d}` : ""}</span>

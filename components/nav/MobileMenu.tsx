@@ -55,11 +55,11 @@ export function MobileMenu({
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      setOpen(false)
+      setOpenAt(null)
       button.current?.focus()
     }
     const wide = window.matchMedia('(min-width: 48rem)')
-    const onWide = () => wide.matches && setOpen(false)
+    const onWide = () => wide.matches && setOpenAt(null)
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', onKey)

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { dims } from "@/lib/image-sizes";
 import { SplitText } from "@/components/motion/SplitText";
 import { Reveal } from "@/components/motion/Reveal";
 import { asset } from "@/lib/assets";
@@ -28,9 +29,12 @@ export default function Sculpture() {
         <div className="sgal">
           {SCULPT_ROWS.map((row, i) => (
             <Reveal className="srow" key={i} delay={i * 0.08}>
-              {row.map((im) => (
-                <img key={im.src} className={im.v ? "v" : undefined} src={asset(`/th/${im.src}.webp`)} alt={im.alt ?? ALT} loading="lazy" style={{ flex: im.flex } as CSSProperties} />
-              ))}
+              {row.map((im) => {
+                const d = dims(`th/${im.src}`);
+                return (
+                  <img key={im.src} className={im.v ? "v" : undefined} src={asset(`/th/${im.src}.webp`)} alt={im.alt ?? ALT} loading="lazy" {...d} style={{ flex: d ? Number((d.width / d.height).toFixed(4)) : im.flex } as CSSProperties} />
+                );
+              })}
             </Reveal>
           ))}
         </div>

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { dims } from "@/lib/image-sizes";
 import { SplitText } from "@/components/motion/SplitText";
 import { Reveal } from "@/components/motion/Reveal";
 import { asset } from "@/lib/assets";
@@ -16,19 +17,21 @@ const rows = (a: Work[]): Work[][] => {
 
 function Fig({ w, i }: { w: Work; i: number }) {
   return (
-    <Reveal as="figure" delay={(i % 4) * 0.06} className="work" data-w={w.id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
-      <img src={asset(`/th/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} loading="lazy" />
-      <figcaption>
-        <i>{w.t}</i>
-        <span>
-          {w.s === "opera" ? (
-            <>Impression<br />sur Dibond miroir or<br />{w.d}</>
-          ) : (
-            <>{w.m}{w.d && <><br />{w.d}</>}</>
-          )}
-          {w.sold ? <><br />Vendu</> : null}
+    <Reveal as="figure" delay={(i % 4) * 0.06} className="work">
+      <button type="button" className="work-btn" data-w={w.id}>
+        <img src={asset(`/th/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} loading="lazy" {...dims(`th/${w.id}`)} />
+        <span className="cap">
+          <i>{w.t}</i>
+          <span>
+            {w.s === "opera" ? (
+              <>Impression<br />sur Dibond miroir or<br />{w.d}</>
+            ) : (
+              <>{w.m}{w.d && <><br />{w.d}</>}</>
+            )}
+            {w.sold ? <><br />Vendu</> : null}
+          </span>
         </span>
-      </figcaption>
+      </button>
     </Reveal>
   );
 }

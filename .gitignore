@@ -47,3 +47,6 @@ next-env.d.ts
 
 # le modèle d'environnement, lui, est versionné
 !.env.example
+
+# état du pipeline et rapports de relecture
+/.site/

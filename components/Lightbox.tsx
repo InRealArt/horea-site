@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { dims } from "@/lib/image-sizes";
 import { asset } from "@/lib/assets";
 import { useEffect, useRef, useState } from "react";
 import { byId, SER, SERTXT } from "@/lib/data";
@@ -19,18 +20,9 @@ export default function Lightbox() {
         setId(el.dataset.w);
       }
     };
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key === "Enter" && t.matches?.("[data-w]") && t.dataset.w) {
-        setLast(t.dataset.w);
-        setId(t.dataset.w);
-      }
-    };
     document.addEventListener("click", onClick);
-    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("click", onClick);
-      document.removeEventListener("keydown", onKey);
     };
   }, []);
 
@@ -59,7 +51,7 @@ export default function Lightbox() {
       <button className="close" aria-label="Fermer" onClick={() => setId(null)}>×</button>
       {w && (
         <div className="lb">
-          <img src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} />
+          <img src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} {...dims(`img/${w.id}`)} />
           <div className="txt">
             <p className="note" style={{ margin: 0 }}>{SER[w.s]}</p>
             <h2>{w.t}</h2>
