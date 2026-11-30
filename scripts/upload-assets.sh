@@ -9,6 +9,18 @@ cd "$(dirname "$0")/.."
 # Valeurs lues dans .env si présent, sinon valeurs par défaut du projet.
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 REMOTE="${R2_REMOTE:-r2}"
+
+# Si les clés sont dans .env, rclone n'a pas besoin de "rclone config" : le remote est défini à la volée.
+if [ -n "${R2_ACCESS_KEY_ID:-}" ]; then
+  : "${R2_SECRET_ACCESS_KEY:?R2_SECRET_ACCESS_KEY manque dans .env}"
+  : "${R2_ENDPOINT:?R2_ENDPOINT manque dans .env}"
+  export RCLONE_CONFIG_R2_TYPE=s3
+  export RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  export RCLONE_CONFIG_R2_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
+  export RCLONE_CONFIG_R2_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
+  export RCLONE_CONFIG_R2_ENDPOINT="$R2_ENDPOINT"
+  REMOTE="r2"
+fi
 BUCKET="${R2_BUCKET:-inrealart-images}"
 PREFIX="${R2_PREFIX:-AGENCE-SERVICES/Horea/site}"
 

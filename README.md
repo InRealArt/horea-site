@@ -23,7 +23,7 @@ Les images et la vidéo ne sont pas dans le dépôt : elles sont hébergées sur
 ### Envoyer les médias
 
 1. Installer [rclone](https://rclone.org/install/), puis créer une clé API R2 (Cloudflare, R2, *Manage API tokens*, droit *Object Read & Write* limité au bucket).
-2. Déclarer le remote une fois : `rclone config` (type `s3`, provider `Cloudflare`, nom `r2`, avec la clé et l'endpoint `https://<account-id>.r2.cloudflarestorage.com`).
+2. Soit mettre les clés dans `.env` (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, voir `.env.example`), soit déclarer le remote une fois avec `rclone config` (type `s3`, provider `Cloudflare`, nom `r2`, avec la clé et l'endpoint `https://<account-id>.r2.cloudflarestorage.com`).
 3. Lancer :
 
 ```bash
