@@ -155,8 +155,11 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   "th/vertige": [352, 720],
 }
 
-/** width et height de l'image `dossier/nom` (sans extension), ou rien si elle est inconnue. */
-export function dims(key: string): { width: number; height: number } | undefined {
+/**
+ * Dimensions de l'image `dossier/nom` (sans extension) à étaler sur une balise img : width, height et un aspect-ratio explicite.
+ * Les attributs seuls ne suffisent pas à Chrome pour les images lazy : il veut aussi le ratio en CSS.
+ */
+export function dims(key: string): { width: number; height: number; style: { aspectRatio: string } } | undefined {
   const s = IMAGE_SIZES[key]
-  return s ? { width: s[0], height: s[1] } : undefined
+  return s ? { width: s[0], height: s[1], style: { aspectRatio: `${s[0]} / ${s[1]}` } } : undefined
 }

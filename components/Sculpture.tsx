@@ -32,7 +32,7 @@ export default function Sculpture() {
               {row.map((im) => {
                 const d = dims(`th/${im.src}`);
                 return (
-                  <img key={im.src} className={im.v ? "v" : undefined} src={asset(`/th/${im.src}.webp`)} alt={im.alt ?? ALT} loading="lazy" {...d} style={{ flex: d ? Number((d.width / d.height).toFixed(4)) : im.flex } as CSSProperties} />
+                  <img key={im.src} className={im.v ? "v" : undefined} src={asset(`/th/${im.src}.webp`)} alt={im.alt ?? ALT} loading="lazy" {...d} style={{ ...d?.style, flex: d ? Number((d.width / d.height).toFixed(4)) : im.flex } as CSSProperties} />
                 );
               })}
             </Reveal>
