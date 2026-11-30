@@ -17,7 +17,8 @@ Les images et la vidéo ne sont pas dans le dépôt : elles sont hébergées sur
 
 - Bucket : `inrealart-images`
 - Dossier : `AGENCE-SERVICES/Horea/site` (sous-dossiers `img/`, `th/`, `video/`)
-- Variable `NEXT_PUBLIC_ASSETS_URL` : URL publique de ce dossier (voir `.env.example`). Sans elle, le site cherche les médias en local, dans `public/`.
+- URL publique du bucket : https://pub-d7df68395d644bd3bc80d24168d6d8be.r2.dev
+- Variable `NEXT_PUBLIC_ASSETS_URL` : URL publique de ce dossier, soit `https://pub-d7df68395d644bd3bc80d24168d6d8be.r2.dev/AGENCE-SERVICES/Horea/site` (voir `.env.example`). Sans elle, le site cherche les médias en local, dans `public/`.
 
 ### Envoyer les médias
 
