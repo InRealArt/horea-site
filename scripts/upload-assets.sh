@@ -16,6 +16,12 @@ REMOTE="${R2_REMOTE:-r2}"
 if [ -n "${R2_ACCESS_KEY_ID:-}" ]; then
   : "${R2_SECRET_ACCESS_KEY:?R2_SECRET_ACCESS_KEY manque dans .env}"
   : "${R2_ENDPOINT:?R2_ENDPOINT manque dans .env}"
+  R2_ENDPOINT="${R2_ENDPOINT%/}"
+  # L'endpoint s'arrête au nom de domaine : le bucket n'en fait pas partie, sinon les fichiers partent au mauvais endroit.
+  if [[ "$R2_ENDPOINT" =~ ^https?://[^/]+/. ]]; then
+    echo "R2_ENDPOINT ne doit pas contenir de chemin ni le nom du bucket : https://<account-id>.r2.cloudflarestorage.com" >&2
+    exit 1
+  fi
   export RCLONE_CONFIG_R2_TYPE=s3
   export RCLONE_CONFIG_R2_PROVIDER=Cloudflare
   export RCLONE_CONFIG_R2_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
