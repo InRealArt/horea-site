@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+// commit-msg check of the project pipeline
+const { readFileSync } = require('node:fs')
+const forbidden = new RegExp("claude|anthropic|co-authored-by|generated|ai-assisted|chatgpt|openai|copilot|\\bllm\\b", 'i')
+const emoji = new RegExp("\\p{Extended_Pictographic}", 'u')
+const msg = readFileSync(process.argv[2], 'utf8')
+  .split('\n')
+  .filter((l) => !l.startsWith('#'))
+  .join('\n')
+if (forbidden.test(msg) || emoji.test(msg) || msg.split('\n')[0].length > 72) {
+  console.error('commit message rejected: write it like a short human message, with no tool name, trailer or emoji')
+  process.exit(1)
+}
