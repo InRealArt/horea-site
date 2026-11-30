@@ -17,7 +17,7 @@ export default function Sculpture() {
           </p>
         </div>
         <div className="steaser">
-          <video controls playsInline preload="metadata" poster="/video/horea-teaser.jpg">
+          <video controls playsInline preload="metadata" poster="/video/horea-teaser.webp">
             <source src="/video/horea-teaser.mp4" type="video/mp4" />
           </video>
         </div>
@@ -26,7 +26,7 @@ export default function Sculpture() {
           {SCULPT_ROWS.map((row, i) => (
             <div className="srow" key={i}>
               {row.map((im) => (
-                <img key={im.src} className={im.v ? "v" : undefined} src={`/th/${im.src}.jpg`} alt={im.alt ?? ALT} loading="lazy" style={{ flex: im.flex } as CSSProperties} />
+                <img key={im.src} className={im.v ? "v" : undefined} src={`/th/${im.src}.webp`} alt={im.alt ?? ALT} loading="lazy" style={{ flex: im.flex } as CSSProperties} />
               ))}
             </div>
           ))}

@@ -14,7 +14,7 @@ const rows = (a: Work[]): Work[][] => {
 function Fig({ w }: { w: Work }) {
   return (
     <figure className="work" data-w={w.id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
-      <img src={`/th/${w.id}.jpg`} alt={`${w.t}, ${w.m}`} loading="lazy" />
+      <img src={`/th/${w.id}.webp`} alt={`${w.t}, ${w.m}`} loading="lazy" />
       <figcaption>
         <i>{w.t}</i>
         <span>

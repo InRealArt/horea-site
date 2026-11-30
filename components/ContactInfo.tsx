@@ -56,7 +56,7 @@ export default function ContactInfo() {
           <span>E-commerce : <a href="https://www.alsace-rebelle.com">alsace-rebelle.com</a></span>
         </div>
       </div>
-      <img className="cheritage" src="/img/horea-heritage.jpg" alt="HORÉA artiste &amp; l’Héritage, la cour de l’atelier-galerie" loading="lazy" />
+      <img className="cheritage" src="/img/horea-heritage.webp" alt="HORÉA artiste &amp; l’Héritage, la cour de l’atelier-galerie" loading="lazy" />
     </div>
   );
 }

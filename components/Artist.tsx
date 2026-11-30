@@ -5,7 +5,7 @@ export default function Artist() {
       <div className="in artist">
         <div className="portrait">
           <figure className="cadre">
-            <img src="/img/atelier-cathedrale.jpg" alt="HORÉA peignant à genoux sur les hauteurs de la cathédrale de Strasbourg" width={1349} height={1677} loading="lazy" />
+            <img src="/img/atelier-cathedrale.webp" alt="HORÉA peignant à genoux sur les hauteurs de la cathédrale de Strasbourg" width={1349} height={1677} loading="lazy" />
           </figure>
           <p className="credit">HORÉA sur les hauteurs de la Cathédrale de Strasbourg, lors de son millénaire (2015)</p>
           <p className="legende">
@@ -24,7 +24,7 @@ export default function Artist() {
 <p>Réunis sous le nom d’Alsace [Re]Belles, ces trois vecteurs ne sont pas une fin en soi. Ils offrent à la plasticienne un terrain d’exploration d’une grande richesse, au cœur d’une démarche résolument contemporaine, qui nourrit aussi ses toiles abstraites, à l’origine de toute son aventure artistique.</p>
 
           <figure className="cadre expo" style={{ margin: "34px 0 0" }}>
-            <img src="/img/horea-exposition.jpg" alt="HORÉA en exposition, devant ses œuvres de la Cathédrale de Strasbourg et de l’Opéra national du Rhin" width={1582} height={1600} loading="lazy" style={{ width: "100%", height: "auto" }} />
+            <img src="/img/horea-exposition.webp" alt="HORÉA en exposition, devant ses œuvres de la Cathédrale de Strasbourg et de l’Opéra national du Rhin" width={1582} height={1600} loading="lazy" style={{ width: "100%", height: "auto" }} />
           </figure>
           <blockquote>« L’art est le plus court chemin de l’homme à l’homme. »<cite>André Malraux</cite></blockquote>
         </div>

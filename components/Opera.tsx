@@ -14,7 +14,7 @@ export default function Opera() {
             const w = byId[id];
             return (
               <figure key={id} data-w={id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
-                <img src={`/th/${id}.jpg`} alt={`${w.t}, Opéra national du Rhin`} loading="lazy" />
+                <img src={`/th/${id}.webp`} alt={`${w.t}, Opéra national du Rhin`} loading="lazy" />
                 <figcaption>
                   <i>{w.t}</i>Impression<br />sur Dibond miroir or<br />
                   <span className="dim">{w.d}</span><br />
