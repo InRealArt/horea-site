@@ -7,16 +7,24 @@ import { byId, SER, SERTXT } from "@/lib/data";
 export default function Lightbox() {
   const ref = useRef<HTMLDialogElement>(null);
   const [id, setId] = useState<string | null>(null);
-  const w = id ? byId[id] : null;
+  // Le contenu reste affiché pendant le fondu de fermeture : on garde la dernière œuvre ouverte.
+  const [last, setLast] = useState<string | null>(null);
+  const w = last ? byId[last] : null;
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element).closest?.("[data-w]") as HTMLElement | null;
-      if (el?.dataset.w && byId[el.dataset.w]) setId(el.dataset.w);
+      if (el?.dataset.w && byId[el.dataset.w]) {
+        setLast(el.dataset.w);
+        setId(el.dataset.w);
+      }
     };
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (e.key === "Enter" && t.matches?.("[data-w]") && t.dataset.w) setId(t.dataset.w);
+      if (e.key === "Enter" && t.matches?.("[data-w]") && t.dataset.w) {
+        setLast(t.dataset.w);
+        setId(t.dataset.w);
+      }
     };
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
@@ -54,7 +62,7 @@ export default function Lightbox() {
           <img src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} />
           <div className="txt">
             <p className="note" style={{ margin: 0 }}>{SER[w.s]}</p>
-            <h2 style={{ fontSize: 40 }}>{w.t}</h2>
+            <h2>{w.t}</h2>
             <p style={{ margin: 0 }}>
               {w.sub}<br />{w.m}{w.d && <> · <span className="dim">{w.d}</span></>}
             </p>
