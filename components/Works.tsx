@@ -1,4 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
+import { SplitText } from "@/components/motion/SplitText";
+import { Reveal } from "@/components/motion/Reveal";
 import { asset } from "@/lib/assets";
 import type { CSSProperties } from "react";
 import { byId, GR, RT, SALLES, SER, SERTXT, W, type Work } from "@/lib/data";
@@ -12,9 +14,9 @@ const rows = (a: Work[]): Work[][] => {
   return out;
 };
 
-function Fig({ w }: { w: Work }) {
+function Fig({ w, i }: { w: Work; i: number }) {
   return (
-    <figure className="work" data-w={w.id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
+    <Reveal as="figure" delay={(i % 4) * 0.06} className="work" data-w={w.id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
       <img src={asset(`/th/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} loading="lazy" />
       <figcaption>
         <i>{w.t}</i>
@@ -27,7 +29,7 @@ function Fig({ w }: { w: Work }) {
           {w.sold ? <><br />Vendu</> : null}
         </span>
       </figcaption>
-    </figure>
+    </Reveal>
   );
 }
 
@@ -37,7 +39,7 @@ export default function Works() {
       <div className="in">
         <div className="head">
           <div>
-            <h2>Œuvres</h2>
+            <SplitText text="Œuvres" />
             <p className="note" style={{ margin: "8px 0 0" }}>Œuvres originales, prix sur demande.</p>
           </div>
           <div className="filters" role="group" aria-label="Collections" id="filters">
@@ -51,15 +53,15 @@ export default function Works() {
             const rs = GR[k] ? GR[k].map((r) => r.map((id) => byId[id]).filter(Boolean)) : rows(W.filter((w) => w.s === k));
             return (
               <div className="salle" id={a} key={a}>
-                <h3>{SER[k]}</h3>
-                <p className="intro">{SERTXT[k]}</p>
+                <SplitText as="h3" text={SER[k]} />
+                <Reveal as="p" className="intro">{SERTXT[k]}</Reveal>
                 {rs.map((r, i) => (
                   <div
                     className="rang"
                     key={i}
                     style={{ "--n": r.length, "--sr": r.reduce((t, w) => t + (RT[w.id] || 1), 0).toFixed(3) } as CSSProperties}
                   >
-                    {r.map((w) => <Fig key={w.id} w={w} />)}
+                    {r.map((w, i) => <Fig key={w.id} w={w} i={i} />)}
                   </div>
                 ))}
               </div>

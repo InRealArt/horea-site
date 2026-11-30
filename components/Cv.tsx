@@ -1,3 +1,5 @@
+import { SplitText } from "@/components/motion/SplitText";
+import { Reveal } from "@/components/motion/Reveal";
 import { BRANDS, CV1, CV2, CV3, type CvEntry } from "@/lib/data";
 
 function Fmt({ text }: { text: string }) {
@@ -33,27 +35,27 @@ export default function Cv() {
     <section className="band" id="parcours">
       <div className="in">
         <div className="head">
-          <h2>Parcours</h2>
+          <SplitText text="Parcours" />
           <a className="btn ghost" href="#contact">Recevoir le dossier complet</a>
         </div>
         <div className="cv">
-          <div>
+          <Reveal>
             <h3>Expositions et salons</h3>
             <List items={CV1} />
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={0.1}>
             <h3>Cathédrale de Strasbourg</h3>
             <List items={CV2} />
             <h3>Collaborations</h3>
             <List items={CV3} />
-          </div>
+          </Reveal>
         </div>
-        <div className="brands-wrap">
+        <Reveal className="brands-wrap">
           <p className="bt">Sollicitée par de grandes enseignes</p>
           <div className="brands">
             {BRANDS.map((b, i) => (b === "|" ? <i className="br" key={i} /> : <span key={b}>{b}</span>))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,5 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { SplitText } from "@/components/motion/SplitText";
+import { Reveal } from "@/components/motion/Reveal";
 import { asset } from "@/lib/assets";
 import { useState } from "react";
 import { PR } from "@/lib/data";
@@ -10,11 +12,11 @@ export default function PressSection() {
     <section className="band" id="presse" style={{ paddingTop: 0 }}>
       <div className="in">
         <div className="head">
-          <h2>Presse et interviews</h2>
+          <SplitText text="Presse et interviews" />
           <p className="note" style={{ margin: 0 }}>Radio, presse écrite, vidéo</p>
         </div>
         <div className="press" id="press">
-          {PR.map((p) => {
+          {PR.map((p, idx) => {
             const isImg = p.u.endsWith(".webp");
             const onClick = isImg
               ? (e: React.MouseEvent) => {
@@ -25,7 +27,7 @@ export default function PressSection() {
             const cls = ["pth", (p.ty === "Vidéo" || p.ty === "Télévision") && !p.vert ? "vid" : "", p.vert ? "vert" : "", p.top ? "top" : ""].filter(Boolean).join(" ");
             const ext = isImg ? {} : { target: "_blank", rel: "noopener" };
             return (
-              <article key={p.t}>
+              <Reveal as="article" key={p.t} delay={(idx % 2) * 0.08}>
                 <a className={cls} href={isImg ? asset(`/${p.u}`) : p.u} onClick={onClick} {...ext}>
                   {p.im ? <img src={asset(`/th/${p.im}.webp`)} alt={p.m} loading="lazy" /> : <span>{p.ty}</span>}
                 </a>
@@ -35,7 +37,7 @@ export default function PressSection() {
                   <p>{p.m}. {p.x}</p>
                   <a href={isImg ? asset(`/${p.u}`) : p.u} onClick={onClick} {...ext}>{p.a}</a>
                 </div>
-              </article>
+              </Reveal>
             );
           })}
         </div>

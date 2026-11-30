@@ -183,7 +183,7 @@ dialog::backdrop{background:rgba(12,11,10,.82)}
 .intro .lead strong{font-weight:400;color:var(--ink)}
 .work img,.opgrid img,.post img{transition:opacity .4s ease,transform .6s ease}
 .work:hover img,.opgrid figure:hover img{opacity:.92}
-@supports (animation-timeline: view()){@media(prefers-reduced-motion:no-preference){.work,.opgrid figure,.post,.facts div{animation:montee linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}}
+
 @keyframes montee{from{opacity:0;transform:translateY(24px)}}
 /* Accueil : photo fondue, nom posé en transparence */
 .heroin{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;align-items:end}
