@@ -1,0 +1,30 @@
+/* eslint-disable @next/next/no-img-element */
+import { byId, OPERA_IDS } from "@/lib/data";
+
+export default function Opera() {
+  return (
+    <section className="band opera" id="opera">
+      <div className="in">
+        <div className="head" style={{ marginBottom: 0 }}><h2>L’Opéra national du Rhin</h2></div>
+        <p className="lead" style={{ marginTop: 16 }}>
+          Un moment d’exception, saisi en plein jour et accueilli par l’artiste comme un cadeau. La scène, d’ordinaire plongée dans l’ombre, se révèle peinte en noir pour se faire oublier ; l’or et le velours rouge complètent ce triptyque coloré. Photographe, elle reste coloriste : là où elle choisit d’habitude sa couleur sur la palette, elle la trouve ici dans un support singulier, le Dibond miroir or. La couleur ne s’ajoute pas à la photographie, elle y participe. Et l’on retrouve cette vibration qui lui est chère, dans le reflet de chaque spectateur.
+        </p>
+        <div className="opgrid" id="opgrid">
+          {OPERA_IDS.map((id) => {
+            const w = byId[id];
+            return (
+              <figure key={id} data-w={id} tabIndex={0} role="button" aria-label={`Voir ${w.t}`}>
+                <img src={`/th/${id}.jpg`} alt={`${w.t}, Opéra national du Rhin`} loading="lazy" />
+                <figcaption>
+                  <i>{w.t}</i>Impression<br />sur Dibond miroir or<br />
+                  <span className="dim">{w.d}</span><br />
+                  <span style={{ whiteSpace: "nowrap" }}>{w.sub}</span>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
