@@ -30,7 +30,7 @@ Les images et la vidéo ne sont pas dans le dépôt : elles sont hébergées sur
 pnpm assets:upload
 ```
 
-rclone n'envoie que les fichiers nouveaux ou modifiés. Toute image est au format webp (le svg est accepté).
+rclone n'envoie que les fichiers nouveaux ou modifiés et ne supprime jamais rien dans le bucket. `DRY_RUN=1 pnpm assets:upload` simule l'envoi sans rien écrire. Toute image est au format webp (le svg est accepté).
 
 ## Commits
 

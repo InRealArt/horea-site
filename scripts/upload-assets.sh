@@ -2,6 +2,7 @@
 # Envoie les médias (public/img, public/th, public/video) vers le bucket R2.
 # Prérequis : rclone, avec un remote S3 nommé "r2" pointant sur Cloudflare R2 (voir README, section Médias).
 # Les identifiants restent dans la configuration de rclone : ils ne sont jamais dans le dépôt.
+# Ajoute des fichiers sans jamais en supprimer. DRY_RUN=1 pnpm assets:upload : simulation, rien n'est envoyé.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -18,6 +19,6 @@ for dir in img th video; do
   echo "→ $dir vers $REMOTE:$BUCKET/$PREFIX/$dir"
   rclone copy "public/$dir" "$REMOTE:$BUCKET/$PREFIX/$dir" \
     --progress --transfers 8 --s3-no-check-bucket \
-    --header-upload "Cache-Control: public, max-age=604800"
+    --header-upload "Cache-Control: public, max-age=604800" ${DRY_RUN:+--dry-run}
 done
 echo "Terminé. URL publique des médias : <URL publique du bucket>/$PREFIX"
