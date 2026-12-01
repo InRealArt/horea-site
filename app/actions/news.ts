@@ -52,7 +52,7 @@ export async function submitNews(_previous: FormState, formData: FormData): Prom
       apiKey: env.BREVO_API_KEY,
       sender: env.BREVO_SENDER_EMAIL ? { email: env.BREVO_SENDER_EMAIL, name: env.BREVO_SENDER_NAME } : undefined,
       to: env.CONTACT_TO,
-      subject: "Nouvelle demande depuis le site",
+      subject: "Site HORÉA : Newsletter",
       replyToField: "email",
       labels: {"nom":"Prénom et nom","email":"E-mail","tel":"Téléphone","ville":"Ville","consent":"Consentement"},
       checkboxes: ["consent"],

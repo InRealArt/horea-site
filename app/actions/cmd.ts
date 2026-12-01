@@ -54,7 +54,7 @@ export async function submitCmd(_previous: FormState, formData: FormData): Promi
       apiKey: env.BREVO_API_KEY,
       sender: env.BREVO_SENDER_EMAIL ? { email: env.BREVO_SENDER_EMAIL, name: env.BREVO_SENDER_NAME } : undefined,
       to: env.CONTACT_TO,
-      subject: "Nouvelle demande depuis le site",
+      subject: "Site HORÉA : Commande",
       replyToField: "email",
       labels: {"nom":"Prénom et nom","email":"E-mail","lieu":"Lieu (salon, hôtel, bureaux…)","format":"Format souhaité","delai":"Délai","msg":"Votre projet","consent":"Consentement"},
       checkboxes: ["consent"],

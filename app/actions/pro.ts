@@ -52,7 +52,7 @@ export async function submitPro(_previous: FormState, formData: FormData): Promi
       apiKey: env.BREVO_API_KEY,
       sender: env.BREVO_SENDER_EMAIL ? { email: env.BREVO_SENDER_EMAIL, name: env.BREVO_SENDER_NAME } : undefined,
       to: env.CONTACT_TO,
-      subject: "Nouvelle demande depuis le site",
+      subject: "Site HORÉA : Galeries et presse",
       replyToField: "email",
       labels: {"nom":"Prénom et nom","email":"E-mail","structure":"Galerie, média ou institution","msg":"Votre demande","consent":"Consentement"},
       checkboxes: ["consent"],

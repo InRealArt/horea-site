@@ -52,7 +52,7 @@ export async function submitFisc(_previous: FormState, formData: FormData): Prom
       apiKey: env.BREVO_API_KEY,
       sender: env.BREVO_SENDER_EMAIL ? { email: env.BREVO_SENDER_EMAIL, name: env.BREVO_SENDER_NAME } : undefined,
       to: env.CONTACT_TO,
-      subject: "Nouvelle demande depuis le site",
+      subject: "Site HORÉA : Défiscalisation",
       replyToField: "email",
       labels: {"nom":"Prénom et nom","structure":"Entreprise","email":"E-mail","msg":"Votre demande","consent":"Consentement"},
       checkboxes: ["consent"],
