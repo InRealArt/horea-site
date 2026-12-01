@@ -40,7 +40,21 @@ export default function Contact() {
           <ContactInfo />
         </div>
         <div>
-          <div className="tabs" role="tablist" id="tabs">
+          <div
+            className="tabs"
+            role="tablist"
+            id="tabs"
+            aria-label="Type de demande"
+            onKeyDown={(e) => {
+              const keys = Object.keys(FORMS);
+              const i = keys.indexOf(tab);
+              const next = e.key === "ArrowRight" ? (i + 1) % keys.length : e.key === "ArrowLeft" ? (i - 1 + keys.length) % keys.length : e.key === "Home" ? 0 : e.key === "End" ? keys.length - 1 : -1;
+              if (next < 0) return;
+              e.preventDefault();
+              setTab(keys[next]);
+              document.getElementById(`tab-${keys[next]}`)?.focus();
+            }}
+          >
             {Object.entries(FORMS).map(([k, v]) => (
               <button
                 key={k}
@@ -48,18 +62,21 @@ export default function Contact() {
                 role="tab"
                 id={`tab-${k}`}
                 aria-selected={k === tab}
+                aria-controls="contact-panel"
+                tabIndex={k === tab ? 0 : -1}
                 onClick={() => setTab(k)}
               >
                 {v.n}
               </button>
             ))}
           </div>
+            <div role="tabpanel" id="contact-panel" aria-labelledby={`tab-${tab}`}>
             <SecureForm
               key={tab + pre}
               action={ACTIONS[tab as keyof typeof ACTIONS]}
               turnstileAction={`contact-${tab}`}
               statusClassName="note"
-              errorClassName="note"
+              errorClassName="note ferr"
               errorTitle="Merci de corriger les champs suivants :"
               messages={{ success: isNews ? "Merci, votre inscription est enregistrée." : "Merci, votre message est envoyé. HORÉA vous répondra rapidement." }}
             >
@@ -100,6 +117,7 @@ export default function Contact() {
               </label>
               <div><button className="btn" type="submit">{isNews ? "S’inscrire" : "Envoyer"}</button></div>
             </SecureForm>
+            </div>
         </div>
       </div>
     </section>
