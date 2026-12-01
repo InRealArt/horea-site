@@ -3,7 +3,7 @@
 import { dims } from "@/lib/image-sizes";
 import { asset } from "@/lib/assets";
 import { useEffect, useRef, useState } from "react";
-import { byId, SER, SERTXT } from "@/lib/data";
+import { byId, SER, SERTXT, workLabel } from "@/lib/data";
 
 export default function Lightbox() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -35,7 +35,7 @@ export default function Lightbox() {
 
   const ask = () => {
     if (!w) return;
-    window.dispatchEvent(new CustomEvent("horea:ask", { detail: w.t }));
+    window.dispatchEvent(new CustomEvent("horea:ask", { detail: workLabel(w) }));
     setId(null);
     location.hash = "contact";
     document.getElementById("contact")?.scrollIntoView();

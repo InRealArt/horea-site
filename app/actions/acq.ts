@@ -11,7 +11,7 @@ import { createRateLimiter } from '@/lib/rate-limit'
 const fields: FieldDef[] = [
   {"name":"nom","type":"text","required":true,"max":200,"label":"Nom"},
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
-  {"name":"oeuvre","type":"select","required":false,"max":39,"options":["Vertige","Construction","Lumière","Grace","Pinky","La Cavalière","Face à la Dame","Chess / La dame, le cavalier et le fou","Émotion","La First","Rayon vert","[Re]Père","Blue","Promenade","[Rê]ve d’une promenade sous les sakuras","La [Re]Belle Strasbourgeoise","La [Re]Belle Strasbourgeoise","La Première","Corps à corps","La Scène","Le Lustre"],"label":"Œuvre souhaitée"},
+  {"name":"oeuvre","type":"select","required":false,"max":42,"options":["Vertige","Construction","Lumière","Grace","Pinky","La Cavalière","Face à la Dame","Chess / La dame, le cavalier et le fou","Émotion","La First","Rayon vert","[Re]Père","Blue","Promenade","[Rê]ve d’une promenade sous les sakuras","La [Re]Belle Strasbourgeoise, 120 × 120 cm","La [Re]Belle Strasbourgeoise, 1 m²","La Première","Corps à corps","La Scène","Le Lustre"],"label":"Œuvre souhaitée"},
   {"name":"tel","type":"tel","required":false,"max":30,"label":"Téléphone"},
   {"name":"msg","type":"textarea","required":false,"max":3000,"label":"Message"},
   {"name":"consent","type":"consent","required":true,"max":3,"label":"Consentement"},

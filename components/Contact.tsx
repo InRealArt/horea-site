@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import ContactInfo from "./ContactInfo";
 import { SecureForm } from "./forms/SecureForm";
-import { FORMS, W } from "@/lib/data";
+import { FORMS, W, workLabel } from "@/lib/data";
 import { submitAcq } from "@/app/actions/acq";
 import { submitCmd } from "@/app/actions/cmd";
 import { submitPro } from "@/app/actions/pro";
@@ -108,7 +108,7 @@ export default function Contact() {
                     ) : type === "select" ? (
                       <select id={fid} name={id} defaultValue={pre}>
                         <option value="">Je ne sais pas encore</option>
-                        {W.map((w, i) => <option key={i}>{w.t}</option>)}
+                        {W.map((w) => <option key={w.id}>{workLabel(w)}</option>)}
                       </select>
                     ) : (
                       <input id={fid} name={id} type={type} required={!!req} maxLength={MAXLEN[type]} autoComplete={AUTOCOMPLETE[id]} />

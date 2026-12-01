@@ -84,7 +84,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .ferr:not([hidden]){border:1px solid var(--gres);border-left-width:4px;padding:12px 14px;color:var(--ink)}
 .ferr p{margin:0 0 6px;font-weight:500;color:var(--gres)}
 .ferr ul{margin:0;padding-left:18px}
-.ferr a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ferr a,.note a,details p a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 [aria-invalid=true]{border-color:var(--gres);box-shadow:inset 3px 0 0 var(--gres)}
 .dim{white-space:nowrap}
 .artist{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
