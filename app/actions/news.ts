@@ -9,7 +9,7 @@ import type { FormState } from '@/lib/forms/state'
 import { createRateLimiter } from '@/lib/rate-limit'
 
 const fields: FieldDef[] = [
-  {"name":"nom","type":"text","required":false,"max":200,"label":"Nom et prénom"},
+  {"name":"nom","type":"text","required":false,"max":200,"label":"Prénom et nom"},
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
   {"name":"tel","type":"tel","required":false,"max":30,"label":"Téléphone"},
   {"name":"ville","type":"text","required":false,"max":200,"label":"Ville"},
@@ -54,7 +54,7 @@ export async function submitNews(_previous: FormState, formData: FormData): Prom
       to: env.CONTACT_TO,
       subject: "Nouvelle demande depuis le site",
       replyToField: "email",
-      labels: {"nom":"Nom et prénom","email":"E-mail","tel":"Téléphone","ville":"Ville","consent":"Consentement"},
+      labels: {"nom":"Prénom et nom","email":"E-mail","tel":"Téléphone","ville":"Ville","consent":"Consentement"},
       checkboxes: ["consent"],
       contact: { listId: env.BREVO_CONTACTS_LIST_ID, emailField: "email", attributes: {"tel":"SMS"} },
     }),

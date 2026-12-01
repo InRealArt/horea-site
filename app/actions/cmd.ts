@@ -9,7 +9,7 @@ import type { FormState } from '@/lib/forms/state'
 import { createRateLimiter } from '@/lib/rate-limit'
 
 const fields: FieldDef[] = [
-  {"name":"nom","type":"text","required":true,"max":200,"label":"Nom"},
+  {"name":"nom","type":"text","required":true,"max":200,"label":"Prénom et nom"},
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
   {"name":"lieu","type":"text","required":false,"max":200,"label":"Lieu (salon, hôtel, bureaux…)"},
   {"name":"format","type":"text","required":false,"max":200,"label":"Format souhaité"},
@@ -56,7 +56,7 @@ export async function submitCmd(_previous: FormState, formData: FormData): Promi
       to: env.CONTACT_TO,
       subject: "Nouvelle demande depuis le site",
       replyToField: "email",
-      labels: {"nom":"Nom","email":"E-mail","lieu":"Lieu (salon, hôtel, bureaux…)","format":"Format souhaité","delai":"Délai","msg":"Votre projet","consent":"Consentement"},
+      labels: {"nom":"Prénom et nom","email":"E-mail","lieu":"Lieu (salon, hôtel, bureaux…)","format":"Format souhaité","delai":"Délai","msg":"Votre projet","consent":"Consentement"},
       checkboxes: ["consent"],
     }),
   })

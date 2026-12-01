@@ -9,7 +9,7 @@ import type { FormState } from '@/lib/forms/state'
 import { createRateLimiter } from '@/lib/rate-limit'
 
 const fields: FieldDef[] = [
-  {"name":"nom","type":"text","required":true,"max":200,"label":"Nom"},
+  {"name":"nom","type":"text","required":true,"max":200,"label":"Prénom et nom"},
   {"name":"structure","type":"text","required":true,"max":200,"label":"Entreprise"},
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
   {"name":"msg","type":"textarea","required":true,"max":3000,"label":"Votre demande"},
@@ -54,7 +54,7 @@ export async function submitFisc(_previous: FormState, formData: FormData): Prom
       to: env.CONTACT_TO,
       subject: "Nouvelle demande depuis le site",
       replyToField: "email",
-      labels: {"nom":"Nom","structure":"Entreprise","email":"E-mail","msg":"Votre demande","consent":"Consentement"},
+      labels: {"nom":"Prénom et nom","structure":"Entreprise","email":"E-mail","msg":"Votre demande","consent":"Consentement"},
       checkboxes: ["consent"],
     }),
   })

@@ -9,7 +9,7 @@ import type { FormState } from '@/lib/forms/state'
 import { createRateLimiter } from '@/lib/rate-limit'
 
 const fields: FieldDef[] = [
-  {"name":"nom","type":"text","required":true,"max":200,"label":"Nom"},
+  {"name":"nom","type":"text","required":true,"max":200,"label":"Prénom et nom"},
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
   {"name":"oeuvre","type":"select","required":false,"max":42,"options":["Vertige","Construction","Lumière","Grace","Pinky","La Cavalière","Face à la Dame","Chess / La dame, le cavalier et le fou","Émotion","La First","Rayon vert","[Re]Père","Blue","Promenade","[Rê]ve d’une promenade sous les sakuras","La [Re]Belle Strasbourgeoise, 120 × 120 cm","La [Re]Belle Strasbourgeoise, 1 m²","La Première","Corps à corps","La Scène","Le Lustre"],"label":"Œuvre souhaitée"},
   {"name":"tel","type":"tel","required":false,"max":30,"label":"Téléphone"},
@@ -55,7 +55,7 @@ export async function submitAcq(_previous: FormState, formData: FormData): Promi
       to: env.CONTACT_TO,
       subject: "Nouvelle demande depuis le site",
       replyToField: "email",
-      labels: {"nom":"Nom","email":"E-mail","oeuvre":"Œuvre souhaitée","tel":"Téléphone","msg":"Message","consent":"Consentement"},
+      labels: {"nom":"Prénom et nom","email":"E-mail","oeuvre":"Œuvre souhaitée","tel":"Téléphone","msg":"Message","consent":"Consentement"},
       checkboxes: ["consent"],
     }),
   })
