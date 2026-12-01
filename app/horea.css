@@ -235,7 +235,8 @@ dialog[open]::backdrop{background:rgba(12,11,10,.7);backdrop-filter:blur(10px)}
 .lb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(520px,70vh)}
 .lb img{width:100%;height:100%;max-height:min(88vh,860px);object-fit:contain;background:var(--wall);padding:clamp(18px,3.4vw,48px)}
 .lb .txt{padding:clamp(26px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid var(--line)}
-.lb .txt h2{font-size:clamp(32px,3.4vw,44px);margin:0 0 2px}
+.lb .txt h2{font-size:clamp(26px,2.2vw,32px);margin:0 0 2px;overflow-wrap:break-word}
+.lb .txt{min-width:0}
 .lb .txt .note{max-width:48ch}
 .close{
   position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;
