@@ -12,7 +12,7 @@ const fields: FieldDef[] = [
   {"name":"nom","type":"text","required":true,"max":200,"label":"Nom"},
   {"name":"structure","type":"text","required":true,"max":200,"label":"Entreprise"},
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
-  {"name":"msg","type":"textarea","required":false,"max":3000,"label":"Votre demande"},
+  {"name":"msg","type":"textarea","required":true,"max":3000,"label":"Votre demande"},
   {"name":"consent","type":"consent","required":true,"max":3,"label":"Consentement"},
 ]
 
