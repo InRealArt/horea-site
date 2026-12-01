@@ -53,7 +53,7 @@ export default function Lightbox() {
       <button className="close" aria-label="Fermer" onClick={() => setId(null)}>×</button>
       {w && (
         <div className="lb">
-          <img src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} {...dims(`img/${w.id}`)} />
+          <img key={w.id} src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} {...dims(`img/${w.id}`)} />
           <div className="txt">
             <p className="note" style={{ margin: 0 }}>{SER[w.s]}</p>
             <h2>{w.t}</h2>
@@ -61,7 +61,7 @@ export default function Lightbox() {
               {w.sub}<br />{w.m}{w.d && <> · <span className="dim">{w.d}</span></>}
             </p>
             <p className="note">{SERTXT[w.s]}</p>
-            {!w.sold && <p style={{ margin: 0 }}>Prix sur demande</p>}
+            {!w.sold && !shop && <p style={{ margin: 0 }}>Prix sur demande</p>}
             <div className="acts">
               {shop && (
                 <a className="btn" href={shop.url} target="_blank" rel="noopener">
@@ -69,9 +69,11 @@ export default function Lightbox() {
                   <span className="sr"> (alsace-rebelle.com, nouvel onglet)</span>
                 </a>
               )}
-              <button className={shop ? "btn ghost" : "btn"} type="button" onClick={ask}>
-                {w.sold ? "Demander une œuvre similaire" : "Demander cette œuvre"}
-              </button>
+              {!shop && (
+                <button className="btn" type="button" onClick={ask}>
+                  {w.sold ? "Demander une œuvre similaire" : "Demander cette œuvre"}
+                </button>
+              )}
             </div>
           </div>
         </div>
