@@ -80,6 +80,11 @@ export default function Contact() {
               errorTitle="Merci de corriger les champs suivants :"
               messages={{ success: isNews ? "Merci, votre inscription est enregistrée." : "Merci, votre message est envoyé. HORÉA vous répondra rapidement." }}
             >
+              {tab === "acq" ? (
+                <p className="note" style={{ margin: "0 0 4px" }}>
+                  Certaines œuvres, mais pas toutes, sont également disponibles sur la boutique en ligne <a href="https://www.alsace-rebelle.com" target="_blank" rel="noopener">alsace-rebelle.com</a>. Quelle que soit l’œuvre qui vous intéresse, HORÉA vous répond personnellement avec son prix, sa disponibilité et les modalités de livraison.
+                </p>
+              ) : null}
               {def.nl ? <p className="note" style={{ margin: "0 0 4px" }}>Recevez en avant-première les nouvelles œuvres, expositions et vernissages.</p> : null}
               {def.info ? (
                 <div className="fisc">

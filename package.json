@@ -9,9 +9,7 @@
     "lint": "eslint",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "assets:upload": "bash scripts/upload-assets.sh",
-    "assets:sizes": "node scripts/gen-image-sizes.mjs",
-    "marketplace:match": "node scripts/match-marketplace.mjs"
-  },
+    "assets:sizes": "node scripts/gen-image-sizes.mjs"  },
   "dependencies": {
     "@gsap/react": "2.1.2",
     "gsap": "3.15.1",

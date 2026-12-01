@@ -4,7 +4,6 @@ import { dims } from "@/lib/image-sizes";
 import { asset } from "@/lib/assets";
 import { useEffect, useRef, useState } from "react";
 import { byId, SER, SERTXT } from "@/lib/data";
-import { MARKET } from "@/lib/marketplace";
 
 export default function Lightbox() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -12,7 +11,6 @@ export default function Lightbox() {
   // Le contenu reste affiché pendant le fondu de fermeture : on garde la dernière œuvre ouverte.
   const [last, setLast] = useState<string | null>(null);
   const w = last ? byId[last] : null;
-  const shop = w ? MARKET[w.id] : undefined;
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -61,19 +59,11 @@ export default function Lightbox() {
               {w.sub}<br />{w.m}{w.d && <> · <span className="dim">{w.d}</span></>}
             </p>
             <p className="note">{SERTXT[w.s]}</p>
-            {!w.sold && !shop && <p style={{ margin: 0 }}>Prix sur demande</p>}
-            <div className="acts">
-              {shop && (
-                <a className="btn" href={shop.url} target="_blank" rel="noopener">
-                  {shop.kind === "print" ? "Voir le tirage sur la boutique" : "Voir sur la boutique"}
-                  <span className="sr"> (alsace-rebelle.com, nouvel onglet)</span>
-                </a>
-              )}
-              {!shop && (
-                <button className="btn" type="button" onClick={ask}>
-                  {w.sold ? "Demander une œuvre similaire" : "Demander cette œuvre"}
-                </button>
-              )}
+            {!w.sold && <p style={{ margin: 0 }}>Prix sur demande</p>}
+            <div>
+              <button className="btn" type="button" onClick={ask}>
+                {w.sold ? "Demander une œuvre similaire" : "Demander cette œuvre"}
+              </button>
             </div>
           </div>
         </div>
