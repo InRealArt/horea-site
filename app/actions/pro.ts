@@ -1,0 +1,62 @@
+'use server'
+
+import { headers } from 'next/headers'
+import { parseServerEnv } from '@/lib/env'
+import { handleForm } from '@/lib/forms/action'
+import { makeSender } from '@/lib/forms/mail'
+import { buildFormSchema, type FieldDef } from '@/lib/forms/schema'
+import type { FormState } from '@/lib/forms/state'
+import { createRateLimiter } from '@/lib/rate-limit'
+
+const fields: FieldDef[] = [
+  {"name":"nom","type":"text","required":true,"max":200,"label":"Nom"},
+  {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
+  {"name":"structure","type":"text","required":true,"max":200,"label":"Galerie, média ou institution"},
+  {"name":"msg","type":"textarea","required":true,"max":3000,"label":"Votre demande"},
+  {"name":"consent","type":"consent","required":true,"max":3,"label":"Consentement"},
+]
+
+const schema = buildFormSchema(fields)
+const limiter = createRateLimiter({ max: 5, windowMs: 60 * 60 * 1000 })
+
+export async function submitPro(_previous: FormState, formData: FormData): Promise<FormState> {
+  let env: ReturnType<typeof parseServerEnv>
+  try {
+    env = parseServerEnv(process.env)
+  } catch (error) {
+    // A missing or malformed setting is ours to fix: log it for the operator and tell the visitor the send failed.
+    console.error('form configuration error', error)
+    return { status: 'error', error: 'mail' }
+  }
+  const result = await handleForm({
+    formData,
+    headers: await headers(),
+    schema,
+    turnstile: {
+      action: "contact-pro",
+      // The site and its www form, plus the host Vercel serves this deployment from; in development the page is served from localhost too.
+      // SITE_HOSTNAME overrides everything, commas separate several names.
+      hostname:
+        env.SITE_HOSTNAME ??
+        [
+          process.env.NODE_ENV === 'production' ? "localhost,www.localhost" : "localhost,www.localhost,localhost",
+          process.env.VERCEL_PROJECT_PRODUCTION_URL,
+          process.env.VERCEL_URL,
+        ]
+          .filter(Boolean)
+          .join(','),
+      secret: env.TURNSTILE_SECRET_KEY,
+    },
+    limiter,
+    send: makeSender({
+      apiKey: env.BREVO_API_KEY,
+      sender: env.BREVO_SENDER_EMAIL ? { email: env.BREVO_SENDER_EMAIL, name: env.BREVO_SENDER_NAME } : undefined,
+      to: env.CONTACT_TO,
+      subject: "Nouvelle demande depuis le site",
+      replyToField: "email",
+      labels: {"nom":"Nom","email":"E-mail","structure":"Galerie, média ou institution","msg":"Votre demande","consent":"Consentement"},
+      checkboxes: ["consent"],
+    }),
+  })
+  return result.ok ? { status: 'success' } : { status: 'error', error: result.error }
+}

@@ -1,61 +1,34 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import ContactInfo from "./ContactInfo";
+import { SecureForm } from "./forms/SecureForm";
 import { FORMS, W } from "@/lib/data";
+import { submitAcq } from "@/app/actions/acq";
+import { submitCmd } from "@/app/actions/cmd";
+import { submitPro } from "@/app/actions/pro";
+import { submitFisc } from "@/app/actions/fisc";
+import { submitNews } from "@/app/actions/news";
 
-const MAIL = "horeagalerie@gmail.com";
+const ACTIONS = { acq: submitAcq, cmd: submitCmd, pro: submitPro, fisc: submitFisc, news: submitNews } as const;
+
+// Mêmes bornes que les actions serveur (app/actions) : le navigateur les contrôle avant l’envoi.
+const MAXLEN: Record<string, number> = { text: 200, email: 254, tel: 30, textarea: 3000 };
 
 const AUTOCOMPLETE: Record<string, string> = {"nom":"name","email":"email","tel":"tel","ville":"address-level2","structure":"organization"};
 
 export default function Contact() {
   const [tab, setTab] = useState("acq");
   const [pre, setPre] = useState("");
-  const [err, setErr] = useState("");
-  const [done, setDone] = useState<{ subj: string; body: string; url: string } | null>(null);
-  const [copied, setCopied] = useState("");
-  const formRef = useRef<HTMLFormElement>(null);
   const def = FORMS[tab];
 
   useEffect(() => {
     const onAsk = (e: Event) => {
       setTab("acq");
       setPre((e as CustomEvent<string>).detail);
-      setDone(null);
-      setErr("");
     };
     window.addEventListener("horea:ask", onAsk);
     return () => window.removeEventListener("horea:ask", onAsk);
   }, []);
-
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const f = e.currentTarget;
-    if (!f.checkValidity()) {
-      setErr("Merci de compléter les champs marqués d’un astérisque, avec un e-mail valide.");
-      f.reportValidity();
-      return;
-    }
-    const d = new FormData(f);
-    const lines = [...d.entries()]
-      .filter(([, v]) => typeof v === "string" && v)
-      .map(([k, v]) => `${def.f.find((x) => x[0] === k)?.[1] || k} : ${v}`);
-    const subj = `Site HORÉA – ${def.n}`;
-    const body = lines.join("\n");
-    const url = `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    setErr("");
-    setCopied("");
-    setDone({ subj, body, url });
-  };
-
-  const copy = async () => {
-    if (!done) return;
-    try {
-      await navigator.clipboard.writeText(done.subj + "\n\n" + done.body);
-      setCopied("Copié");
-    } catch {
-      setCopied("Copie impossible, sélectionnez le texte");
-    }
-  };
 
   const isNews = tab === "news";
 
@@ -75,14 +48,21 @@ export default function Contact() {
                 role="tab"
                 id={`tab-${k}`}
                 aria-selected={k === tab}
-                onClick={() => { setTab(k); setDone(null); setErr(""); }}
+                onClick={() => setTab(k)}
               >
                 {v.n}
               </button>
             ))}
           </div>
-          {!done ? (
-            <form id="form" noValidate ref={formRef} key={tab + pre} onSubmit={submit}>
+            <SecureForm
+              key={tab + pre}
+              action={ACTIONS[tab as keyof typeof ACTIONS]}
+              turnstileAction={`contact-${tab}`}
+              statusClassName="note"
+              errorClassName="note"
+              errorTitle="Merci de corriger les champs suivants :"
+              messages={{ success: isNews ? "Merci, votre inscription est enregistrée." : "Merci, votre message est envoyé. HORÉA vous répondra rapidement." }}
+            >
               {def.nl ? <p className="note" style={{ margin: "0 0 4px" }}>Recevez en avant-première les nouvelles œuvres, expositions et vernissages.</p> : null}
               {def.info ? (
                 <div className="fisc">
@@ -102,37 +82,24 @@ export default function Contact() {
                   <label key={id} htmlFor={fid}>
                     {lab}
                     {type === "textarea" ? (
-                      <textarea id={fid} name={id} required={!!req} />
+                      <textarea id={fid} name={id} required={!!req} maxLength={MAXLEN.textarea} />
                     ) : type === "select" ? (
                       <select id={fid} name={id} defaultValue={pre}>
                         <option value="">Je ne sais pas encore</option>
                         {W.map((w, i) => <option key={i}>{w.t}</option>)}
                       </select>
                     ) : (
-                      <input id={fid} name={id} type={type} required={!!req} autoComplete={AUTOCOMPLETE[id]} />
+                      <input id={fid} name={id} type={type} required={!!req} maxLength={MAXLEN[type]} autoComplete={AUTOCOMPLETE[id]} />
                     )}
                   </label>
                 );
               })}
               <label className="chk" htmlFor={`f-${tab}-ok`}>
-                <input type="checkbox" id={`f-${tab}-ok`} required />
+                <input type="checkbox" id={`f-${tab}-ok`} name="consent" required />
                 <span>{isNews ? "J’accepte de recevoir la newsletter d’HORÉA (désinscription possible à tout moment). *" : "J’accepte que mes coordonnées servent uniquement à me répondre. *"}</span>
               </label>
-              <p className="note" id="err" role="alert" style={{ margin: 0 }}>{err}</p>
-              <div><button className="btn" type="submit">{isNews ? "S’inscrire" : "Préparer mon message"}</button></div>
-            </form>
-          ) : (
-            <div id="done" className="done">
-              <p><b>Votre message est prêt, il n’est pas encore envoyé.</b></p>
-              <p>Ouvrez-le dans votre messagerie, ou copiez-le et écrivez à {MAIL}.</p>
-              <pre style={{ whiteSpace: "pre-wrap", font: "inherit", fontSize: 15, color: "var(--soft)", margin: "0 0 16px" }}>{done.body}</pre>
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a className="btn" href={done.url}>Ouvrir dans ma messagerie</a>
-                <button className="btn ghost" type="button" onClick={copy}>{copied || "Copier le message"}</button>
-                <button className="btn ghost" type="button" onClick={() => setDone(null)}>Modifier</button>
-              </div>
-            </div>
-          )}
+              <div><button className="btn" type="submit">{isNews ? "S’inscrire" : "Envoyer"}</button></div>
+            </SecureForm>
         </div>
       </div>
     </section>
