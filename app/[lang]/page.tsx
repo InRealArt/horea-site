@@ -1,4 +1,5 @@
 import { getDictionary, getLocale } from "./dictionaries";
+import { RESTORE_SCRIPT } from "@/lib/lang-position";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Heritage from "@/components/Heritage";
@@ -34,6 +35,7 @@ export default async function Home() {
         <Contact t={dict.contact} lang={await getLocale()} />
       </main>
       <Footer />
+      <script dangerouslySetInnerHTML={{ __html: RESTORE_SCRIPT }} />
       <Lightbox t={dict.works} />
     </>
   );

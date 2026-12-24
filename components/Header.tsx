@@ -1,4 +1,5 @@
 import { getDictionary, getLocale } from "@/app/[lang]/dictionaries";
+import { LanguageSwitch } from "@/components/nav/LanguageSwitch";
 import { MobileMenu } from "@/components/nav/MobileMenu";
 
 const ANCHORS = ["oeuvres", "artiste", "opera", "sculpture", "parcours", "presse", "faq", "contact"] as const;
@@ -17,10 +18,9 @@ export default async function Header() {
             <a key={l.href} href={l.href}>{l.label}</a>
           ))}
         </nav>
-        {/* Lien ordinaire : la page est rechargée dans l’autre langue, animations et formulaires repartent de zéro. */}
-        <a className="lang" href={`/${other}`} hrefLang={other} lang={other} aria-label={`${other.toUpperCase()}, ${t.switchLanguage}`}>
+        <LanguageSwitch className="lang" href={`/${other}`} hrefLang={other} lang={other} aria-label={`${other.toUpperCase()}, ${t.switchLanguage}`}>
           {other.toUpperCase()}
-        </a>
+        </LanguageSwitch>
         <MobileMenu
           links={links}
           openLabel={t.openMenu}

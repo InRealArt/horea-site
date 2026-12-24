@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
-    <html lang={await getLocale()} className={fontVariables}>
+    <html lang={await getLocale()} className={fontVariables} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

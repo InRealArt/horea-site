@@ -22,6 +22,8 @@ export function Reveal({ children, as: Tag = 'div', delay = 0, level = 'subtle',
     () => {
       const el = ref.current
       if (!el) return
+      // Retour à la position de lecture après un changement de langue : ce qui est à l’écran reste affiché.
+      if (document.documentElement.dataset.restored !== undefined && el.getBoundingClientRect().top < window.innerHeight) return
       const cfg = motionConfig(level, durationBase, ease)
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
