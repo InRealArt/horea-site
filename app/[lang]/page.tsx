@@ -1,3 +1,4 @@
+import { getDictionary, getLocale } from "./dictionaries";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Heritage from "@/components/Heritage";
@@ -12,7 +13,9 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Lightbox from "@/components/Lightbox";
 
-export default function Home() {
+export default async function Home() {
+  const dict = await getDictionary();
+
   return (
     <>
       <Header />
@@ -24,14 +27,14 @@ export default function Home() {
         <Artist />
         <Opera />
         <Cv />
-        <PressSection />
+        <PressSection t={dict.press} />
         <div className="frise" />
         <Sculpture />
         <Faq />
-        <Contact />
+        <Contact t={dict.contact} lang={await getLocale()} />
       </main>
       <Footer />
-      <Lightbox />
+      <Lightbox t={dict.works} />
     </>
   );
 }

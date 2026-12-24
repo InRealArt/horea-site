@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "title": "HORÉA – Visual artist in Strasbourg",
+    "description": "HORÉA, visual artist in Strasbourg: painting, photography and sculpture. The Cathedral, the Opéra national du Rhin, the [Re]Belle Strasbourgeoise. Studio-gallery by appointment.",
+    "portraitAlt": "Portrait of HORÉA in a studio apron, in a Strasbourg courtyard"
+  },
+  "header": {
+    "home": "HORÉA, home",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Lire cette page en français",
+    "nav": {
+      "oeuvres": "Works",
+      "artiste": "The artist",
+      "opera": "Photography",
+      "sculpture": "Sculpture",
+      "parcours": "Career",
+      "presse": "Press",
+      "faq": "FAQ",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "label": "Home",
+    "caption": "Painting, photography, sculpture",
+    "subtitle": "Visual artist"
+  },
+  "heritage": {
+    "title": "HERITAGE",
+    "paragraphs": [
+      "At the heart of HORÉA’s artistic approach, the idea of heritage takes shape through emblematic icons such as Strasbourg Cathedral, the Opéra national du Rhin or Nicolas de Largillière’s La Belle Strasbourgeoise: great Alsatian figures. Over thirty years, they have allowed this <strong>colourist</strong> to refine a <strong>daring</strong> technique and a distinctive style that asserts itself in the wake of Impressionism: painting rich in colour, whose <strong>painterliness</strong> offers the eye a striking <strong>vibration</strong>. The material invites touch and at times reveals <strong>sonorous</strong>, almost <strong>musical</strong> resonances.",
+      "Mature reflection allows her, through monumental formats, to assert her technique and at times to set the brush aside and approach other subjects through photography or sculpture. A multifaceted artist, <span style=\"white-space:nowrap\">such is HORÉA.</span>"
+    ],
+    "seeWorks": "Discover the works",
+    "visit": "Book a studio visit",
+    "facts": [
+      {
+        "year": "2027",
+        "lines": [
+          "Art Capital",
+          "Selected for the Salon des Artistes Français",
+          "Grand Palais, Paris"
+        ]
+      },
+      {
+        "year": "2026",
+        "lines": [
+          "Le Livre d’Art Prize",
+          "Salon d’Automne",
+          "Place de la Concorde, Paris"
+        ]
+      },
+      {
+        "year": "2013 · 2019",
+        "lines": [
+          "La Nuit des Cathédrales",
+          "European event",
+          "Notre-Dame Cathedral, Strasbourg"
+        ]
+      }
+    ]
+  },
+  "works": {
+    "title": "Works",
+    "note": "Original works, price on request.",
+    "collections": "Collections",
+    "sold": "Sold",
+    "priceOnRequest": "Price on request",
+    "detail": "Details",
+    "close": "Close",
+    "ask": "Enquire about this work",
+    "askSimilar": "Ask for a similar work",
+    "media": {
+      "oil": "Oil on canvas",
+      "mixed": "Mixed media on Dibond",
+      "mirror": "Print on gold mirror Dibond"
+    },
+    "mirrorLines": [
+      "Print",
+      "on gold mirror Dibond"
+    ],
+    "series": {
+      "tout": "All",
+      "cathedrale": "Strasbourg Cathedral",
+      "belle": "La [Re]Belle Strasbourgeoise",
+      "opera": "Opéra national du Rhin"
+    },
+    "seriesText": {
+      "cathedrale": "Strasbourg Cathedral, a jewel of Gothic architecture and the artist’s source of inspiration. The beauty of its sandstone lacework, the complexity of its lines and the power of its spire give her an ideal pretext to approach the subject with technical daring and inspiration.",
+      "belle": "Painted by Nicolas de Largillière in 1703, the emblematic La Belle Strasbourgeoise presented itself to the artist as a challenge: to [Re]visit her by undressing her, and so offer her a new collection of materials, colours and radiance. In the studio the artist casts her as in a child’s bedroom, where one plays with one’s doll. The gaze is treated in such a way that her presence is unsettling and leaves no one indifferent. Everyone recognises a familiar face in it, a [Re]belle who vibrates within us and influences our emotions. For we all have a rebel in our lives, who merges with who we are today…",
+      "opera": "Print on gold mirror Dibond."
+    }
+  },
+  "artist": {
+    "paintingAlt": "HORÉA painting on her knees high up on Strasbourg Cathedral",
+    "credit": "HORÉA high up on Strasbourg Cathedral, during its millennium (2015)",
+    "tagline": "Multifaceted artist",
+    "paragraphs": [
+      "A graduate in visual arts, HORÉA found her first language in colour very early on. From the Impressionists she retained the essential: a light that never settles, but vibrates.",
+      "Based in Strasbourg, for thirty years she has built there a body of work attentive to the idea of heritage, understood not as a frozen past but as a living memory.",
+      "Her studio-gallery has the privilege of standing at the foot of the cathedral. There she draws on a historic force written into the stone and the monument, but also into the emblematic figures of Alsace. This closeness allows her to refine a bold and inventive technique.",
+      "Strasbourg Cathedral, a Gothic masterpiece, inspires in her an emotion akin to vertigo; it was in seeking to convey it that she asserted herself as a colourist. Monumental formats imposed themselves, to match that verticality. The sandstone lacework becomes vibrations of matter, laid down with a quick, detached gesture, in staccato. Her work has touched the hearts of those who work for the cathedral and protect it, to the point of being exhibited there several times, within its very walls.",
+      "A multifaceted artist, HORÉA also knows how to put down her brushes.<br>The Opéra national du Rhin tipped her from painting into photography. That stage, painted entirely black so as to disappear in favour of the art, the artists and the sets, offered itself to her. It was simply a cleaning day, in absolute purity. The artist captured the modesty of this exceptional revolving stage, caressed by daylight, and revealed on its floor the traces left by the demanding work of ballerinas, actors and opera singers.",
+      "Driven by passion, she finally takes up a third medium as a challenge, in which painting returns to the portrait: her contemporary interpretation of Nicolas de Largillière’s painting (1703) becomes the mirror of the soul through her [Re]Belles Strasbourgeoises. All are different, yet many recognise in them someone dear to their heart… Through a dense and sensitive pictorial writing, she brings to the surface a deep fibre, the one that gives rhythm to our identity and shapes it. We all have a rebel in our lives: this is where the work becomes universal.",
+      "Curious, with a mind both artistic and scientific, she likes to call herself an “art engineer” and never stops exploring new techniques. The golden ratio, which fascinates her, thus led her to work with metal and to create her collection of 16 sculptures, the Ballerines, exhibited in the heart of the cathedral in 2019 for the European event La Nuit des Cathédrales.",
+      "Gathered under the name Alsace [Re]Belles, these three media are not an end in themselves. They give the artist a remarkably rich field of exploration, at the heart of a resolutely contemporary approach, which also feeds her abstract canvases, where her whole artistic adventure began."
+    ],
+    "exhibitionAlt": "HORÉA at an exhibition, in front of her works of Strasbourg Cathedral and the Opéra national du Rhin",
+    "quote": "“Art is the shortest path from one human being to another.”",
+    "quoteAuthor": "André Malraux"
+  },
+  "opera": {
+    "title": "The Opéra national du Rhin",
+    "lead": "An exceptional moment, captured in broad daylight and received by the artist as a gift. The stage, usually plunged in shadow, reveals itself painted black so as to disappear; gold and red velvet complete this colourful triptych. As a photographer she remains a colourist: where she usually chooses her colour on the palette, here she finds it in a singular support, gold mirror Dibond. The colour is not added to the photograph, it takes part in it. And there again is the vibration she holds dear, in the reflection of each viewer."
+  },
+  "cv": {
+    "title": "Career",
+    "dossier": "Request the full portfolio",
+    "exhibitionsTitle": "Exhibitions and art fairs",
+    "cathedralTitle": "Strasbourg Cathedral",
+    "collaborationsTitle": "Collaborations",
+    "brandsTitle": "Commissioned by leading brands",
+    "exhibitions": [
+      {
+        "year": "2027",
+        "text": "Selected for Art Capital, Salon des Artistes Français, Grand Palais, Paris",
+        "top": true
+      },
+      {
+        "year": "2026",
+        "text": "Le Livre d’Art Prize, Salon d’Automne, Place de la Concorde, Paris",
+        "top": true
+      },
+      {
+        "year": "2025",
+        "text": "Salon d’Automne, Place de la Concorde, Paris"
+      },
+      {
+        "year": "2023",
+        "text": "Salon Métamorphose, Halle des Blancs-Manteaux, Paris"
+      },
+      {
+        "year": "2022",
+        "text": "Expo4Art, Halle des Blancs-Manteaux, Paris"
+      },
+      {
+        "year": "2021",
+        "text": "“La [Re]Belle Strasbourgeoise”|Unveiling of the first collection, a contemporary interpretation of Nicolas de Largillière’s La Belle Strasbourgeoise (1703), Atelier-Galerie HORÉA, Strasbourg"
+      },
+      {
+        "year": "2015 – 2026",
+        "text": "Creation of an exceptional studio-gallery in the very heart of Strasbourg, steps from the cathedral, in a courtyard listed as a historic monument. An unmissable cultural venue. Solo exhibitions, Atelier-Galerie HORÉA, Strasbourg"
+      },
+      {
+        "year": "2014",
+        "text": "Galerie du Triangle, Lyon"
+      },
+      {
+        "year": "2012",
+        "text": "Galerie des Brotteaux, Lyon"
+      },
+      {
+        "year": "2010",
+        "text": "Galerie Rempart, Eguisheim"
+      },
+      {
+        "year": "2008",
+        "text": "Galerie 13 Bis, Saint-Pierre, Réunion Island"
+      },
+      {
+        "year": "2006",
+        "text": "Galerie des Tropiques, Papeete, Tahiti"
+      },
+      {
+        "year": "1999 – 2006",
+        "text": "Bastille Contemporary Art Fair, Paris"
+      },
+      {
+        "year": "1998 – 2014",
+        "text": "Ateliers Ouverts (open studios), Strasbourg"
+      },
+      {
+        "year": "1998",
+        "text": "“Pente”|Exhibition, L’Aubette, Strasbourg"
+      }
+    ],
+    "cathedral": [
+      {
+        "year": "2019",
+        "text": "“Ballerines, l’Échappé des Cathédrales”|La Nuit des Cathédrales, European event: exhibition of 16 metal sculptures lacquered with automotive paint, Strasbourg Cathedral"
+      },
+      {
+        "year": "2019",
+        "text": "Opening of the Cathedral’s new shop: exhibition of monumental works, also presented as commercial objects, Échoppe Saint-Michel, Strasbourg Cathedral"
+      },
+      {
+        "year": "2015",
+        "text": "“HORÉA’s Salon of Cathedrals”|To honour the Cathedral’s millennium, a dining room was dedicated to the artist in the renowned restaurant at its foot, Le Tire-Bouchon, Strasbourg"
+      },
+      {
+        "year": "2013",
+        "text": "La Nuit des Cathédrales, European event: exhibition of 18 monumental paintings inside the building, Strasbourg Cathedral"
+      },
+      {
+        "year": "2012",
+        "text": "“Les Cathédrales et l’Ivresse”|Exhibition of the first collection, Opéra national du Rhin, Strasbourg"
+      }
+    ],
+    "collaborations": [
+      {
+        "year": "2009",
+        "text": "★ Artist chosen to decorate Barack Obama’s suite during the NATO summit and his visit to Strasbourg, Hilton Strasbourg"
+      },
+      {
+        "year": "2010 – 2026",
+        "text": "★ Resident artist of the gourmet restaurant Le Crocodile, Strasbourg"
+      },
+      {
+        "year": "2014 – 2026",
+        "text": "Work on display, Buerehiesel, Strasbourg"
+      },
+      {
+        "year": "2012 – 2024",
+        "text": "Pavillon Christofle, Strasbourg"
+      },
+      {
+        "year": "2016 – 2019",
+        "text": "BoConcept, Strasbourg"
+      },
+      {
+        "year": "2008 – 2015",
+        "text": "Roche Bobois, Strasbourg and Réunion Island"
+      }
+    ]
+  },
+  "press": {
+    "title": "Press and interviews",
+    "note": "Radio, print, video",
+    "close": "Close",
+    "kinds": {
+      "magazine": "Magazine",
+      "tv": "Television",
+      "radio": "Radio",
+      "review": "Review",
+      "press": "Newspaper",
+      "video": "Video"
+    },
+    "items": {
+      "ornorme2012": {
+        "outlet": "Or Norme",
+        "text": "Exhibition of her first collection, “Les Cathédrales et l’Ivresse”, monumental paintings at the Opéra national du Rhin.",
+        "action": "Read the article"
+      },
+      "ornorme2017": {
+        "outlet": "Or Norme, by Jean-Luc Fournier",
+        "text": "HORÉA leaves her studio on rue de Molsheim for her studio-gallery on rue des Juifs.",
+        "action": "Read the article"
+      },
+      "alsace20": {
+        "outlet": "Alsace 20, interview by Lionel Augier",
+        "text": "HORÉA presents her exhibition for La Nuit des Cathédrales.",
+        "action": "Watch the video"
+      },
+      "topmusic": {
+        "outlet": "Top Music",
+        "text": "The 16 steel sculptures “Ballerines, l’Échappé des Cathédrales”, linking the cathedral and the Opéra national du Rhin.",
+        "action": "Read the article"
+      },
+      "reflets": {
+        "outlet": "Revue Reflets no. 31",
+        "text": "A portrait made in the studio-gallery: her approach, her materials, her community involvement.",
+        "action": "Read the article"
+      },
+      "dna": {
+        "outlet": "DNA, Dernières Nouvelles d’Alsace",
+        "text": "HORÉA’s cathedrals exhibited at the Échoppe Saint-Michel, the Strasbourg Cathedral shop.",
+        "action": "Read the article"
+      },
+      "ici": {
+        "outlet": "ICI Alsace (France Bleu)",
+        "text": "A report from the Échoppe Saint-Michel, where HORÉA’s works are exhibited and reproduced on objects.",
+        "action": "Read and listen"
+      },
+      "tchapp": {
+        "outlet": "Tchapp",
+        "text": "A filmed encounter on the occasion of International Women’s Day.",
+        "action": "Watch the video"
+      }
+    }
+  },
+  "sculpture": {
+    "title": "Sculpture",
+    "collection": "“Ballerines, l’Échappé des Cathédrales”",
+    "exhibition": "Exhibition at Strasbourg Cathedral, 2019",
+    "text": "Sixteen sculptures, echoing the sixteen petals of the magnificent rose window of Strasbourg Cathedral. Made of metal lacquered with automotive paint and designed around the golden ratio, these heavy sculptures nonetheless offer the lightness of a poetic link between the cathedral and the Opéra national du Rhin, where in 2012 the artist unveiled her first collection of monumental cathedrals. Stone and dance, the elegance and grace of movement: an extraordinary exhibition, the fruit of long work, presented to the public at an exceptional opening carried by opera dancers and the voice of a soprano.",
+    "alt": "Ballerines, l’Échappé des Cathédrales, metal sculpture by HORÉA",
+    "showAlt": "HORÉA at the Ballerines exhibition",
+    "report": "Watch the video report (in French), Alsace 20 (2019)"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "lead": "Acquiring a work, commissioning a format, visiting the studio.",
+    "more": "Ask another question",
+    "items": [
+      {
+        "q": "How can I find out the price of a work?",
+        "a": "Prices are given on request: use the “Enquire about this work” button on each work’s page, or the contact form. Some works, but not all, are also available in the online shop <a href=\"https://alsace-rebelle.com\" target=\"_blank\" rel=\"noopener\">alsace-rebelle.com</a>."
+      },
+      {
+        "q": "Can I see the works before buying?",
+        "a": "Yes. The studio-gallery can be visited by appointment, at 11 rue des Juifs in Strasbourg, at the foot of the cathedral, in a magnificent courtyard listed as a historic monument. From a distance, photos or a video of the work can be sent to you if you wish."
+      },
+      {
+        "q": "Do you make works to order?",
+        "a": "Yes, in any format. You can talk directly with the artist by e-mail, at <a href=\"mailto:horeagalerie@gmail.com\">horeagalerie@gmail.com</a>, to specify the format, your wishes and all the details of your commission."
+      },
+      {
+        "q": "Are the works signed and authenticated?",
+        "a": "Each original work is signed and comes with a certificate of authenticity."
+      },
+      {
+        "q": "Do you deliver in France and abroad?",
+        "a": "Works are carefully packed and shipped within France and internationally, on quotation. Collection from the studio is also possible."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "studio": "Atelier-Galerie HORÉA",
+    "address": "11 rue des Juifs, 67000 Strasbourg, France",
+    "byAppointment": "By appointment",
+    "email": "E-mail: ",
+    "facebook": "Facebook: ",
+    "instagram": "Instagram: ",
+    "shop": "Online shop: ",
+    "courtyardAlt": "HORÉA artist & Heritage, the courtyard of the studio-gallery",
+    "requestType": "Type of request",
+    "tabs": {
+      "acq": "Acquisition",
+      "cmd": "Commission",
+      "pro": "Galleries and press",
+      "fisc": "Tax relief",
+      "news": "Newsletter"
+    },
+    "fields": {
+      "acq": {
+        "nom": "First and last name",
+        "email": "E-mail",
+        "oeuvre": "Work of interest",
+        "tel": "Phone",
+        "msg": "Message"
+      },
+      "cmd": {
+        "nom": "First and last name",
+        "email": "E-mail",
+        "lieu": "Location (living room, hotel, offices…)",
+        "format": "Desired format",
+        "delai": "Timeframe",
+        "msg": "Your project"
+      },
+      "pro": {
+        "nom": "First and last name",
+        "email": "E-mail",
+        "structure": "Gallery, media or institution",
+        "msg": "Your request"
+      },
+      "fisc": {
+        "nom": "First and last name",
+        "structure": "Company",
+        "email": "E-mail",
+        "msg": "Your request"
+      },
+      "news": {
+        "nom": "First and last name",
+        "email": "E-mail",
+        "tel": "Phone",
+        "ville": "City"
+      }
+    },
+    "unknownWork": "I don’t know yet",
+    "acqNote": {
+      "before": "Some works, but not all, are also available in the online shop ",
+      "after": ". Whichever work interests you, HORÉA replies to you personally with its price, availability and delivery terms."
+    },
+    "newsNote": "Be the first to hear about new works, exhibitions and openings.",
+    "tax": {
+      "title": "Companies: acquire a work and claim tax relief (French tax rules)",
+      "vatBefore": "VAT-registered companies can reclaim it: 5.5% on works bought at the studio, 20% on works bought online at ",
+      "vatAfter": "*.",
+      "deduction": "A company subject to French corporate tax can deduct the purchase price of a work by a living artist from its taxable profit, over 5 years, if the work is displayed in a place accessible to the public or to employees (article 238 bis AB of the French General Tax Code, purchases made before 31 December 2028).",
+      "footnote": "* Not all works are listed on that site.",
+      "advice": "Your accountant will confirm the conditions that apply to your company."
+    },
+    "consent": "I agree that my contact details are used only to reply to me. *",
+    "consentNews": "I agree to receive HORÉA’s newsletter (you can unsubscribe at any time). *",
+    "send": "Send",
+    "subscribe": "Subscribe",
+    "success": "Thank you, your message has been sent. HORÉA will reply to you shortly.",
+    "successNews": "Thank you, your subscription has been recorded.",
+    "errors": {
+      "invalid": "Please check the fields of the form.",
+      "captcha": "The anti-spam check failed. Reload the page and try again.",
+      "rate": "Too many requests. Please try again later.",
+      "mail": "Sending failed. Please try again later."
+    },
+    "errorTitle": "Please correct the following fields:",
+    "pending": "Anti-spam check in progress, please try again in a moment.",
+    "honeypot": "Leave this field empty",
+    "validation": {
+      "required": "{label}: this field is required.",
+      "consent": "Please tick the box “{label}”",
+      "email": "This e-mail address looks incomplete.",
+      "tel": "This phone number looks incorrect.",
+      "tooShort": "{label}: at least {n} characters.",
+      "tooLong": "{label}: at most {n} characters.",
+      "pattern": "{label}: the format is not valid."
+    }
+  },
+  "footer": {
+    "tagline": "Visual artist, Strasbourg",
+    "works": "Works",
+    "rights": "© HORÉA. All rights reserved on the works reproduced."
+  }
+}

@@ -11,6 +11,12 @@ pnpm dev
 
 Ouvrir http://localhost:3000.
 
+## Langues
+
+Français (`/fr`, par défaut) et anglais (`/en`), selon le [guide Next.js](https://nextjs.org/docs/app/guides/internationalization). Une adresse sans préfixe est redirigée par `proxy.ts` selon la langue du navigateur.
+
+Les textes sont dans `app/[lang]/dictionaries/fr.json` et `en.json` (mêmes clés). Les titres d’œuvres et d’articles restent en français, dans `lib/data.ts`.
+
 ## Médias
 
 Les images et la vidéo ne sont pas dans le dépôt : elles sont hébergées sur Cloudflare R2.

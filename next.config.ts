@@ -12,6 +12,8 @@ const securityHeaders = createSecurityHeaders({
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Recommandé quand la racine est un segment dynamique (app/[lang]) : une vraie page 404.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

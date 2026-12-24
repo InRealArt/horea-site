@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "title": "HORÉA – Artiste plasticienne à Strasbourg",
+    "description": "HORÉA, artiste plasticienne à Strasbourg : peinture, photographie et sculpture. La Cathédrale, l’Opéra national du Rhin, la [Re]Belle Strasbourgeoise. Atelier-galerie sur rendez-vous.",
+    "portraitAlt": "Portrait d’HORÉA en tablier d’atelier, dans une cour de Strasbourg"
+  },
+  "header": {
+    "home": "HORÉA, accueil",
+    "mainNav": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "switchLanguage": "Read this page in English",
+    "nav": {
+      "oeuvres": "Œuvres",
+      "artiste": "L’artiste",
+      "opera": "Photographie",
+      "sculpture": "Sculpture",
+      "parcours": "Parcours",
+      "presse": "Presse",
+      "faq": "FAQ",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "label": "Accueil",
+    "caption": "Peinture, photographie, sculpture",
+    "subtitle": "Artiste plasticienne"
+  },
+  "heritage": {
+    "title": "HÉRITAGE",
+    "paragraphs": [
+      "Au cœur de la démarche artistique d’HORÉA, la notion d’héritage prend corps à travers des icônes emblématiques, telles que la cathédrale de Strasbourg, l’Opéra national du Rhin ou La Belle Strasbourgeoise de Nicolas de Largillière : de grandes figures alsaciennes. Ces figures ont permis à cette <strong>coloriste</strong> d’affiner, durant trente ans, une technique <strong>audacieuse</strong> et un style singulier qui s’affirme dans le sillage de l’impressionnisme : une peinture riche en couleur, dont la <strong>picturalité</strong> offre à l’œil une <strong>vibration</strong> saisissante. La matière, en effet, appelle le toucher et laisse parfois percevoir des résonances <strong>sonores</strong>, presque <strong>musicales</strong>.",
+      "Une réflexion d’une grande maturité lui permet, à travers les formats monumentaux, d’affirmer sa technique et de lâcher par moments le pinceau pour aborder d’autres sujets par la photographie ou la sculpture. Artiste plurielle, <span style=\"white-space:nowrap\">telle est HORÉA.</span>"
+    ],
+    "seeWorks": "Découvrir les œuvres",
+    "visit": "Prendre rendez-vous à l’atelier",
+    "facts": [
+      {
+        "year": "2027",
+        "lines": [
+          "Art Capital",
+          "Sélectionnée au Salon des Artistes Français",
+          "Grand Palais, Paris"
+        ]
+      },
+      {
+        "year": "2026",
+        "lines": [
+          "Prix Le Livre d’Art",
+          "Salon d’Automne",
+          "Place de la Concorde, Paris"
+        ]
+      },
+      {
+        "year": "2013 · 2019",
+        "lines": [
+          "La Nuit des Cathédrales",
+          "Événement européen",
+          "Cathédrale Notre-Dame, Strasbourg"
+        ]
+      }
+    ]
+  },
+  "works": {
+    "title": "Œuvres",
+    "note": "Œuvres originales, prix sur demande.",
+    "collections": "Collections",
+    "sold": "Vendu",
+    "priceOnRequest": "Prix sur demande",
+    "detail": "Détail",
+    "close": "Fermer",
+    "ask": "Demander cette œuvre",
+    "askSimilar": "Demander une œuvre similaire",
+    "media": {
+      "oil": "Huile sur toile",
+      "mixed": "Technique mixte sur Dibond",
+      "mirror": "Impression sur Dibond miroir or"
+    },
+    "mirrorLines": [
+      "Impression",
+      "sur Dibond miroir or"
+    ],
+    "series": {
+      "tout": "Toutes",
+      "cathedrale": "Cathédrale de Strasbourg",
+      "belle": "La [Re]Belle Strasbourgeoise",
+      "opera": "Opéra national du Rhin"
+    },
+    "seriesText": {
+      "cathedrale": "La Cathédrale de Strasbourg, joyau de l’architecture gothique dans lequel l’artiste puise son inspiration. La beauté de ses dentelles de grès, la complexité de ses lignes et la puissance de sa flèche lui offrent un prétexte idéal pour aborder ce sujet avec audace technique et inspiration.",
+      "belle": "Œuvre emblématique peinte par Nicolas de Largillière en 1703, La Belle Strasbourgeoise s’est présentée à l’artiste comme un défi : la [Re]visiter en la déshabillant, lui offrant ainsi une nouvelle collection de matières, de couleurs et d’éclats. L’artiste la projette dans l’atelier comme dans une chambre d’enfant où l’on s’amuse avec sa poupée. Le regard est traité de telle manière que sa présence en est troublante, ne laissant personne indifférent. Chacun y reconnaît un visage familier, une [Re]belle qui vibre en nous, qui influence nos émotions. Car nous avons tous une rebelle dans notre vie, qui se confond avec ce que nous sommes aujourd’hui…",
+      "opera": "Impression sur Dibond miroir or."
+    }
+  },
+  "artist": {
+    "paintingAlt": "HORÉA peignant à genoux sur les hauteurs de la cathédrale de Strasbourg",
+    "credit": "HORÉA sur les hauteurs de la Cathédrale de Strasbourg, lors de son millénaire (2015)",
+    "tagline": "Artiste plurielle",
+    "paragraphs": [
+      "Diplômée en arts plastiques, HORÉA trouve très tôt dans la couleur son premier langage. Des impressionnistes, elle a retenu l’essentiel : une lumière qui ne se fixe pas, mais qui vibre.",
+      "Installée à Strasbourg, elle y a ancré depuis trente ans une œuvre attentive à la notion d’héritage, entendue non comme un passé figé, mais comme une mémoire vivante.",
+      "Son atelier-galerie a le privilège de se trouver au pied de la cathédrale. Elle s’y nourrit d’une force historique inscrite dans la pierre et le monument, mais aussi dans les figures emblématiques d’Alsace. Cette proximité lui permet d’affiner une technique audacieuse et inventive.",
+      "La Cathédrale de Strasbourg, chef-d’œuvre gothique, lui inspire une émotion qui tient du vertige ; c’est en cherchant à la traduire qu’elle s’est affirmée coloriste. Les formats monumentaux se sont imposés, à la mesure de cette verticalité. Les dentelles de grès deviennent vibrations de matière, posées par une gestuelle vive et détachée, en staccato. Son travail a touché le cœur de ceux qui œuvrent pour la cathédrale et la protègent, au point d’y être exposé à plusieurs reprises, en son sein même.",
+      "Artiste plurielle, HORÉA sait aussi lâcher ses pinceaux.<br>L’Opéra national du Rhin la fait basculer de la peinture à la photographie. Cette scène, peinte tout de noir pour se faire oublier au profit de l’art, des artistes et des décors, s’est offerte à elle. C’était tout simplement un jour de ménage, dans une pureté absolue. L’artiste a su capter la pudeur de cet exceptionnel plateau tournant, caressé par la lumière du jour, et révéler sur son parquet les traces laissées par l’exigence du travail des ballerines, des comédiens et des chanteurs d’opéra.",
+      "Passionnée, elle aborde enfin un troisième vecteur comme un défi, où la peinture retrouve le portrait : son interprétation contemporaine du tableau de Nicolas de Largillière (1703) devient le miroir de l’âme à travers ses [Re]Belles Strasbourgeoises. Toutes différentes, et pourtant beaucoup y reconnaissent une personne chère à leur cœur… Par une écriture picturale dense et sensible, elle fait affleurer une fibre profonde, celle qui rythme et influence notre identité. Nous avons tous, en effet, une rebelle dans notre vie : c’est là que l’œuvre devient universelle.",
+      "Curieuse, d’un esprit à la fois artistique et scientifique, elle s’amuse d’ailleurs à se dire « ingénieure de l’art » et ne cesse d’explorer de nouvelles techniques. Le nombre d’or, qui la fascine, l’a ainsi conduite à travailler le métal et à créer sa collection de 16 sculptures, les Ballerines, exposées au cœur de la cathédrale en 2019, lors de l’événement européen La Nuit des Cathédrales.",
+      "Réunis sous le nom d’Alsace [Re]Belles, ces trois vecteurs ne sont pas une fin en soi. Ils offrent à la plasticienne un terrain d’exploration d’une grande richesse, au cœur d’une démarche résolument contemporaine, qui nourrit aussi ses toiles abstraites, à l’origine de toute son aventure artistique."
+    ],
+    "exhibitionAlt": "HORÉA en exposition, devant ses œuvres de la Cathédrale de Strasbourg et de l’Opéra national du Rhin",
+    "quote": "« L’art est le plus court chemin de l’homme à l’homme. »",
+    "quoteAuthor": "André Malraux"
+  },
+  "opera": {
+    "title": "L’Opéra national du Rhin",
+    "lead": "Un moment d’exception, saisi en plein jour et accueilli par l’artiste comme un cadeau. La scène, d’ordinaire plongée dans l’ombre, se révèle peinte en noir pour se faire oublier ; l’or et le velours rouge complètent ce triptyque coloré. Photographe, elle reste coloriste : là où elle choisit d’habitude sa couleur sur la palette, elle la trouve ici dans un support singulier, le Dibond miroir or. La couleur ne s’ajoute pas à la photographie, elle y participe. Et l’on retrouve cette vibration qui lui est chère, dans le reflet de chaque spectateur."
+  },
+  "cv": {
+    "title": "Parcours",
+    "dossier": "Recevoir le dossier complet",
+    "exhibitionsTitle": "Expositions et salons",
+    "cathedralTitle": "Cathédrale de Strasbourg",
+    "collaborationsTitle": "Collaborations",
+    "brandsTitle": "Sollicitée par de grandes enseignes",
+    "exhibitions": [
+      {
+        "year": "2027",
+        "text": "Sélectionnée pour Art Capital, Salon des Artistes Français, Grand Palais, Paris",
+        "top": true
+      },
+      {
+        "year": "2026",
+        "text": "Prix Le Livre d’Art, Salon d’Automne, place de la Concorde, Paris",
+        "top": true
+      },
+      {
+        "year": "2025",
+        "text": "Salon d’Automne, place de la Concorde, Paris"
+      },
+      {
+        "year": "2023",
+        "text": "Salon Métamorphose, Halle des Blancs-Manteaux, Paris"
+      },
+      {
+        "year": "2022",
+        "text": "Expo4Art, Halle des Blancs-Manteaux, Paris"
+      },
+      {
+        "year": "2021",
+        "text": "« La [Re]Belle Strasbourgeoise »|Présentation de la première collection, interprétation contemporaine de La Belle Strasbourgeoise de Nicolas de Largillière (1703), Atelier-Galerie HORÉA, Strasbourg"
+      },
+      {
+        "year": "2015 – 2026",
+        "text": "Création d’un Atelier-Galerie d’exception en plein cœur de Strasbourg, à deux pas de la cathédrale, dans une cour classée monument historique. Un lieu culturel incontournable. Expositions personnelles, Atelier-Galerie HORÉA, Strasbourg"
+      },
+      {
+        "year": "2014",
+        "text": "Galerie du Triangle, Lyon"
+      },
+      {
+        "year": "2012",
+        "text": "Galerie des Brotteaux, Lyon"
+      },
+      {
+        "year": "2010",
+        "text": "Galerie Rempart, Eguisheim"
+      },
+      {
+        "year": "2008",
+        "text": "Galerie 13 Bis, Saint-Pierre, La Réunion"
+      },
+      {
+        "year": "2006",
+        "text": "Galerie des Tropiques, Papeete, Tahiti"
+      },
+      {
+        "year": "1999 – 2006",
+        "text": "Foire d’art contemporain de Bastille, Paris"
+      },
+      {
+        "year": "1998 – 2014",
+        "text": "Ateliers Ouverts, Strasbourg"
+      },
+      {
+        "year": "1998",
+        "text": "« Pente »|Exposition, L’Aubette, Strasbourg"
+      }
+    ],
+    "cathedral": [
+      {
+        "year": "2019",
+        "text": "« Ballerines, l’Échappé des Cathédrales »|La Nuit des Cathédrales, événement européen : exposition de 16 sculptures en métal laquées à la peinture carrosserie, Cathédrale de Strasbourg"
+      },
+      {
+        "year": "2019",
+        "text": "Inauguration de la nouvelle boutique de la Cathédrale : exposition d’œuvres monumentales présentées et déclinées en objets commerciaux, Échoppe Saint-Michel, Cathédrale de Strasbourg"
+      },
+      {
+        "year": "2015",
+        "text": "« Salon des Cathédrales d’HORÉA »|Pour honorer le millénaire de la Cathédrale, un salon a été dédié à l’artiste dans ce restaurant renommé situé à ses pieds, Le Tire-Bouchon, Strasbourg"
+      },
+      {
+        "year": "2013",
+        "text": "La Nuit des Cathédrales, événement européen : exposition de 18 peintures monumentales au cœur de l’édifice, Cathédrale de Strasbourg"
+      },
+      {
+        "year": "2012",
+        "text": "« Les Cathédrales et l’Ivresse »|Exposition de la première collection, Opéra national du Rhin, Strasbourg"
+      }
+    ],
+    "collaborations": [
+      {
+        "year": "2009",
+        "text": "★ Artiste choisie pour décorer la chambre de Barack Obama lors du sommet de l’OTAN et de sa venue à Strasbourg, Hilton Strasbourg"
+      },
+      {
+        "year": "2010 – 2026",
+        "text": "★ Artiste attitrée du restaurant gastronomique, Le Crocodile, Strasbourg"
+      },
+      {
+        "year": "2014 – 2026",
+        "text": "Œuvre exposée, Buerehiesel, Strasbourg"
+      },
+      {
+        "year": "2012 – 2024",
+        "text": "Pavillon Christofle, Strasbourg"
+      },
+      {
+        "year": "2016 – 2019",
+        "text": "BoConcept, Strasbourg"
+      },
+      {
+        "year": "2008 – 2015",
+        "text": "Roche Bobois, Strasbourg et Île de la Réunion"
+      }
+    ]
+  },
+  "press": {
+    "title": "Presse et interviews",
+    "note": "Radio, presse écrite, vidéo",
+    "close": "Fermer",
+    "kinds": {
+      "magazine": "Magazine",
+      "tv": "Télévision",
+      "radio": "Radio",
+      "review": "Revue",
+      "press": "Presse",
+      "video": "Vidéo"
+    },
+    "items": {
+      "ornorme2012": {
+        "outlet": "Or Norme",
+        "text": "Exposition de sa première collection, « Les Cathédrales et l’Ivresse », peintures monumentales à l’Opéra national du Rhin.",
+        "action": "Lire l’article"
+      },
+      "ornorme2017": {
+        "outlet": "Or Norme, par Jean-Luc Fournier",
+        "text": "HORÉA quitte son atelier de la rue de Molsheim pour son atelier-galerie de la rue des Juifs.",
+        "action": "Lire l’article"
+      },
+      "alsace20": {
+        "outlet": "Alsace 20, interview de Lionel Augier",
+        "text": "HORÉA présente son exposition de la Nuit des Cathédrales.",
+        "action": "Voir la vidéo"
+      },
+      "topmusic": {
+        "outlet": "Top Music",
+        "text": "Les 16 sculptures en acier « Ballerines, l’Échappé des Cathédrales », reliant la cathédrale et l’Opéra national du Rhin.",
+        "action": "Lire l’article"
+      },
+      "reflets": {
+        "outlet": "Revue Reflets n° 31",
+        "text": "Portrait réalisé dans l’atelier-galerie : la démarche, la matière, l’engagement associatif.",
+        "action": "Lire l’article"
+      },
+      "dna": {
+        "outlet": "DNA, Dernières Nouvelles d’Alsace",
+        "text": "Les cathédrales d’HORÉA exposées à l’Échoppe Saint-Michel, la boutique de la cathédrale de Strasbourg.",
+        "action": "Lire l’article"
+      },
+      "ici": {
+        "outlet": "ICI Alsace (France Bleu)",
+        "text": "Reportage à l’Échoppe Saint-Michel, où les œuvres d’HORÉA sont exposées et déclinées en objets.",
+        "action": "Lire et écouter"
+      },
+      "tchapp": {
+        "outlet": "Tchapp",
+        "text": "Rencontre filmée à l’occasion de la Journée internationale des droits des femmes.",
+        "action": "Voir la vidéo"
+      }
+    }
+  },
+  "sculpture": {
+    "title": "Sculpture",
+    "collection": "« Ballerines, l’Échappé des Cathédrales »",
+    "exhibition": "Exposition à la Cathédrale de Strasbourg, 2019",
+    "text": "Seize sculptures, en rappel des seize pétales qui composent la magnifique rosace de la Cathédrale de Strasbourg. Réalisées en métal laqué à la peinture carrosserie et pensées à partir du nombre d’or, ces lourdes sculptures offrent pourtant la légèreté d’un lien poétique entre la cathédrale et l’Opéra national du Rhin, lieu où l’artiste avait dévoilé en 2012 sa première collection de cathédrales monumentales. La pierre et la danse, l’élégance et la grâce du mouvement : une exposition hors du commun, fruit d’un long travail, offerte au public lors d’un vernissage exceptionnel, porté par des danseuses d’opéra et la voix d’une soprano.",
+    "alt": "Ballerines, l’Échappé des Cathédrales, sculpture en métal de HORÉA",
+    "showAlt": "HORÉA lors de l’exposition des Ballerines",
+    "report": "Voir le reportage vidéo, Alsace 20 (2019)"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "lead": "Acquérir une œuvre, commander un format, visiter l’atelier.",
+    "more": "Poser une autre question",
+    "items": [
+      {
+        "q": "Comment connaître le prix d’une œuvre ?",
+        "a": "Les prix sont communiqués sur demande : utilisez le bouton « Demander cette œuvre » dans la fiche de chaque œuvre ou le formulaire de contact. Certaines œuvres, mais pas toutes, sont également proposées sur la boutique en ligne <a href=\"https://alsace-rebelle.com\" target=\"_blank\" rel=\"noopener\">alsace-rebelle.com</a>."
+      },
+      {
+        "q": "Puis-je voir les œuvres avant d’acheter ?",
+        "a": "Oui. L’atelier-galerie se visite sur rendez-vous, au 11 rue des Juifs à Strasbourg, au pied de la cathédrale, dans une magnifique cour classée monument historique. À distance, des photos ou une vidéo de l’œuvre peuvent vous être envoyées, si cela vous intéresse."
+      },
+      {
+        "q": "Réalisez-vous des œuvres sur commande ?",
+        "a": "Oui, quels que soient les formats. Un échange direct avec l’artiste est possible par e-mail, à <a href=\"mailto:horeagalerie@gmail.com\">horeagalerie@gmail.com</a> : vous pourrez y préciser le format, vos souhaits et tous les détails de votre commande."
+      },
+      {
+        "q": "Les œuvres sont-elles signées et authentifiées ?",
+        "a": "Chaque œuvre originale est signée et accompagnée d’un certificat d’authenticité."
+      },
+      {
+        "q": "Livrez-vous en France et à l’étranger ?",
+        "a": "Les œuvres sont emballées avec soin et expédiées en France comme à l’international, sur devis. Le retrait à l’atelier est également possible."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "studio": "Atelier-Galerie HORÉA",
+    "address": "11 rue des Juifs, 67000 Strasbourg",
+    "byAppointment": "Sur rendez-vous",
+    "email": "E-mail : ",
+    "facebook": "Facebook : ",
+    "instagram": "Instagram : ",
+    "shop": "E-commerce : ",
+    "courtyardAlt": "HORÉA artiste & l’Héritage, la cour de l’atelier-galerie",
+    "requestType": "Type de demande",
+    "tabs": {
+      "acq": "Acquisition",
+      "cmd": "Commande",
+      "pro": "Galeries et presse",
+      "fisc": "Défiscalisation",
+      "news": "Newsletter"
+    },
+    "fields": {
+      "acq": {
+        "nom": "Prénom et nom",
+        "email": "E-mail",
+        "oeuvre": "Œuvre souhaitée",
+        "tel": "Téléphone",
+        "msg": "Message"
+      },
+      "cmd": {
+        "nom": "Prénom et nom",
+        "email": "E-mail",
+        "lieu": "Lieu (salon, hôtel, bureaux…)",
+        "format": "Format souhaité",
+        "delai": "Délai",
+        "msg": "Votre projet"
+      },
+      "pro": {
+        "nom": "Prénom et nom",
+        "email": "E-mail",
+        "structure": "Galerie, média ou institution",
+        "msg": "Votre demande"
+      },
+      "fisc": {
+        "nom": "Prénom et nom",
+        "structure": "Entreprise",
+        "email": "E-mail",
+        "msg": "Votre demande"
+      },
+      "news": {
+        "nom": "Prénom et nom",
+        "email": "E-mail",
+        "tel": "Téléphone",
+        "ville": "Ville"
+      }
+    },
+    "unknownWork": "Je ne sais pas encore",
+    "acqNote": {
+      "before": "Certaines œuvres, mais pas toutes, sont également disponibles sur la boutique en ligne ",
+      "after": ". Quelle que soit l’œuvre qui vous intéresse, HORÉA vous répond personnellement avec son prix, sa disponibilité et les modalités de livraison."
+    },
+    "newsNote": "Recevez en avant-première les nouvelles œuvres, expositions et vernissages.",
+    "tax": {
+      "title": "Entreprises : acquérir une œuvre et la défiscaliser",
+      "vatBefore": "Les entreprises assujetties à la TVA peuvent la récupérer : 5,5 % sur les œuvres achetées à l’atelier, 20 % sur les œuvres achetées en ligne sur ",
+      "vatAfter": "*.",
+      "deduction": "Une société soumise à l’impôt sur les sociétés peut déduire le prix d’achat d’une œuvre d’artiste vivant de son résultat, sur 5 ans, si l’œuvre est exposée dans un lieu accessible au public ou aux salariés (article 238 bis AB du CGI, achats réalisés avant le 31 décembre 2028).",
+      "footnote": "* Toutes les œuvres ne sont pas mises en ligne sur ce site.",
+      "advice": "Votre expert-comptable vous confirmera les conditions applicables à votre entreprise."
+    },
+    "consent": "J’accepte que mes coordonnées servent uniquement à me répondre. *",
+    "consentNews": "J’accepte de recevoir la newsletter d’HORÉA (désinscription possible à tout moment). *",
+    "send": "Envoyer",
+    "subscribe": "S’inscrire",
+    "success": "Merci, votre message est envoyé. HORÉA vous répondra rapidement.",
+    "successNews": "Merci, votre inscription est enregistrée.",
+    "errors": {
+      "invalid": "Veuillez vérifier les champs du formulaire.",
+      "captcha": "La vérification anti-spam a échoué. Rechargez la page et réessayez.",
+      "rate": "Trop de demandes. Réessayez plus tard.",
+      "mail": "L'envoi a échoué. Réessayez plus tard."
+    },
+    "errorTitle": "Merci de corriger les champs suivants :",
+    "pending": "Vérification anti-spam en cours, réessayez dans un instant.",
+    "honeypot": "Ne pas remplir",
+    "validation": {
+      "required": "{label} : ce champ est obligatoire.",
+      "consent": "Merci de cocher la case « {label} »",
+      "email": "Cette adresse e-mail semble incomplète.",
+      "tel": "Ce numéro de téléphone semble incorrect.",
+      "tooShort": "{label} : {n} caractères minimum.",
+      "tooLong": "{label} : {n} caractères maximum.",
+      "pattern": "{label} : le format n’est pas valide."
+    }
+  },
+  "footer": {
+    "tagline": "Artiste plasticienne, Strasbourg",
+    "works": "Œuvres",
+    "rights": "© HORÉA. Tous droits réservés sur les œuvres reproduites."
+  }
+}

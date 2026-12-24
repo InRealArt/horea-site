@@ -47,6 +47,12 @@ interface SecureFormProps {
   errorTitle?: string
   /** Class of the list of problems. Fields with a problem get `aria-invalid="true"`: style that in the design. */
   errorClassName?: string
+  /** Shown while the anti-spam check is still running. */
+  pendingMessage?: string
+  /** Label of the hidden trap field. */
+  honeypotLabel?: string
+  /** Language of the Turnstile widget. */
+  language?: string
 }
 
 const SKIPPED_TYPES = new Set(['hidden', 'submit', 'button', 'reset', 'image', 'file', 'radio'])
@@ -95,6 +101,9 @@ export function SecureForm({
   validationMessages,
   errorTitle = 'Merci de corriger les points suivants :',
   errorClassName,
+  pendingMessage = 'Vérification anti-spam en cours, réessayez dans un instant.',
+  honeypotLabel = 'Ne pas remplir',
+  language,
 }: SecureFormProps) {
   const [state, formAction, pending] = useActionState(action, idleState)
   const [issues, setIssues] = useState<FieldIssue[]>([])
@@ -132,7 +141,7 @@ export function SecureForm({
   }, [state]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const message = waiting && !verified
-    ? 'Vérification anti-spam en cours, réessayez dans un instant.'
+    ? pendingMessage
     : successModal && state.status === 'success'
       ? null
       : messageFor(state, messages)
@@ -201,12 +210,13 @@ export function SecureForm({
         {children}
         <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
           <label>
-            Ne pas remplir
+            {honeypotLabel}
             <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
           </label>
         </div>
         <TurnstileWidget
           action={turnstileAction}
+          language={language}
           resetSignal={state}
           onValidChange={(valid) => {
             setVerified(valid)

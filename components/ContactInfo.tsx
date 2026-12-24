@@ -3,9 +3,10 @@
 import { dims } from "@/lib/image-sizes";
 import { asset } from "@/lib/assets";
 import { useEffect, useRef } from "react";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
 /** Image « héritage » dimensionnée sur la hauteur du bloc d'adresse. */
-export default function ContactInfo() {
+export default function ContactInfo({ t }: { t: Dictionary["contact"] }) {
   const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,18 +48,18 @@ export default function ContactInfo() {
     <div className="cinfo" ref={wrap}>
       <div>
         <p style={{ margin: "22px 0 0", lineHeight: 1.6 }}>
-          <b style={{ fontWeight: 500 }}>Atelier-Galerie HORÉA</b><br />
-          11 rue des Juifs, 67000 Strasbourg<br />
-          <span style={{ color: "var(--gold)" }}>Sur rendez-vous</span>
+          <b style={{ fontWeight: 500 }}>{t.studio}</b><br />
+          {t.address}<br />
+          <span style={{ color: "var(--gold)" }}>{t.byAppointment}</span>
         </p>
         <div className="links">
-          <span>E-mail : <a href="mailto:horeagalerie@gmail.com">horeagalerie@gmail.com</a></span>
-          <span>Facebook : <a href="https://www.facebook.com/horea.artiste">Horea Artiste</a></span>
-          <span>Instagram : <a href="https://www.instagram.com/horeartiste">@horeartiste</a></span>
-          <span>E-commerce : <a href="https://www.alsace-rebelle.com">alsace-rebelle.com</a></span>
+          <span>{t.email}<a href="mailto:horeagalerie@gmail.com">horeagalerie@gmail.com</a></span>
+          <span>{t.facebook}<a href="https://www.facebook.com/horea.artiste">Horea Artiste</a></span>
+          <span>{t.instagram}<a href="https://www.instagram.com/horeartiste">@horeartiste</a></span>
+          <span>{t.shop}<a href="https://www.alsace-rebelle.com">alsace-rebelle.com</a></span>
         </div>
       </div>
-      <img className="cheritage" src={asset("/img/horea-heritage.webp")} {...dims("img/horea-heritage")} alt="HORÉA artiste &amp; l’Héritage, la cour de l’atelier-galerie" loading="lazy" />
+      <img className="cheritage" src={asset("/img/horea-heritage.webp")} {...dims("img/horea-heritage")} alt={t.courtyardAlt} loading="lazy" />
     </div>
   );
 }

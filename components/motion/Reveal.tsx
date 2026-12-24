@@ -5,7 +5,8 @@ import { gsap, useGSAP } from '@/lib/gsap'
 import { motionConfig, type MotionLevel } from '@/lib/motion-config'
 
 interface RevealProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
-  children: ReactNode
+  /** Absent quand le contenu vient de dangerouslySetInnerHTML. */
+  children?: ReactNode
   as?: ElementType
   delay?: number
   level?: MotionLevel

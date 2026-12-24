@@ -3,6 +3,7 @@
 import { headers } from 'next/headers'
 import { parseServerEnv } from '@/lib/env'
 import { handleForm } from '@/lib/forms/action'
+import { languageField } from '@/lib/forms/language'
 import { makeSender } from '@/lib/forms/mail'
 import { buildFormSchema, type FieldDef } from '@/lib/forms/schema'
 import type { FormState } from '@/lib/forms/state'
@@ -13,6 +14,7 @@ const fields: FieldDef[] = [
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
   {"name":"tel","type":"tel","required":false,"max":30,"label":"Téléphone"},
   {"name":"ville","type":"text","required":false,"max":200,"label":"Ville"},
+  languageField,
   {"name":"consent","type":"consent","required":true,"max":3,"label":"Consentement"},
 ]
 
@@ -54,7 +56,7 @@ export async function submitNews(_previous: FormState, formData: FormData): Prom
       to: env.CONTACT_TO,
       subject: "Site HORÉA : Newsletter",
       replyToField: "email",
-      labels: {"nom":"Prénom et nom","email":"E-mail","tel":"Téléphone","ville":"Ville","consent":"Consentement"},
+      labels: {"nom":"Prénom et nom","email":"E-mail","tel":"Téléphone","ville":"Ville","consent":"Consentement","langue":languageField.label!},
       checkboxes: ["consent"],
       contact: { listId: env.BREVO_CONTACTS_LIST_ID, emailField: "email", attributes: {"tel":"SMS"} },
     }),

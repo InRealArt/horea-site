@@ -29,6 +29,8 @@ interface TurnstileWidgetProps {
   /** Must match the action the server expects. */
   action: string
   siteKey?: string
+  /** Language of the widget. */
+  language?: string
   /** Change this value to get a fresh challenge, for instance after a failed submission. */
   resetSignal?: unknown
   /** Called whenever a token becomes valid or stops being valid (expired, error, reset). */
@@ -36,7 +38,7 @@ interface TurnstileWidgetProps {
 }
 
 /** Cloudflare Turnstile challenge. It adds its token to the surrounding form as `cf-turnstile-response`. */
-export function TurnstileWidget({ action, siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY, resetSignal, onValidChange }: TurnstileWidgetProps) {
+export function TurnstileWidget({ action, siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY, resetSignal, onValidChange, language = 'fr' }: TurnstileWidgetProps) {
   const container = useRef<HTMLDivElement>(null)
   const widgetId = useRef<string | null>(null)
   const onValidChangeRef = useRef(onValidChange)
@@ -52,7 +54,7 @@ export function TurnstileWidget({ action, siteKey = process.env.NEXT_PUBLIC_TURN
     widgetId.current = api.render(container.current, {
       sitekey: siteKey,
       action,
-      language: 'fr',
+      language,
       callback: () => onValidChangeRef.current?.(true),
       'expired-callback': () => onValidChangeRef.current?.(false),
       'error-callback': () => onValidChangeRef.current?.(false),
@@ -62,7 +64,7 @@ export function TurnstileWidget({ action, siteKey = process.env.NEXT_PUBLIC_TURN
       widgetId.current = null
       onValidChangeRef.current?.(false)
     }
-  }, [ready, siteKey, action])
+  }, [ready, siteKey, action, language])
 
   useEffect(() => {
     if (widgetId.current !== null) {

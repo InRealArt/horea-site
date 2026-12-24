@@ -26,6 +26,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .nav>nav{display:flex;gap:4px 22px;flex-wrap:wrap}
 .nav>nav a{text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent}
 .nav>nav a:hover,.nav>nav a:focus-visible{border-color:var(--ink)}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:14px;letter-spacing:.12em;text-decoration:none;border:1px solid var(--line)}
+.lang:hover,.lang:focus-visible{border-color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-weight:400;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:hover{background:var(--gres);border-color:var(--gres);color:#fff}

@@ -3,9 +3,10 @@
 import { dims } from "@/lib/image-sizes";
 import { asset } from "@/lib/assets";
 import { useEffect, useRef, useState } from "react";
-import { byId, SER, SERTXT, workLabel } from "@/lib/data";
+import { byId, workLabel } from "@/lib/data";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
 
-export default function Lightbox() {
+export default function Lightbox({ t }: { t: Dictionary["works"] }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [id, setId] = useState<string | null>(null);
   // Le contenu reste affiché pendant le fondu de fermeture : on garde la dernière œuvre ouverte.
@@ -44,25 +45,25 @@ export default function Lightbox() {
   return (
     <dialog
       ref={ref}
-      aria-label="Détail"
+      aria-label={t.detail}
       onClose={() => setId(null)}
       onClick={(e) => { if (e.target === ref.current) setId(null); }}
     >
-      <button className="close" aria-label="Fermer" onClick={() => setId(null)}>×</button>
+      <button className="close" aria-label={t.close} onClick={() => setId(null)}>×</button>
       {w && (
         <div className="lb">
-          <img key={w.id} src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${w.m}`} {...dims(`img/${w.id}`)} />
+          <img key={w.id} src={asset(`/img/${w.id}.webp`)} alt={`${w.t}, ${t.media[w.m]}`} {...dims(`img/${w.id}`)} />
           <div className="txt">
-            <p className="note" style={{ margin: 0 }}>{SER[w.s]}</p>
+            <p className="note" style={{ margin: 0 }}>{t.series[w.s]}</p>
             <h2>{w.t}</h2>
             <p style={{ margin: 0 }}>
-              {w.sub}<br />{w.m}{w.d && <> · <span className="dim">{w.d}</span></>}
+              {w.sold ? t.sold : t.series[w.s]}<br />{t.media[w.m]}{w.d && <> · <span className="dim">{w.d}</span></>}
             </p>
-            <p className="note">{SERTXT[w.s]}</p>
-            {!w.sold && <p style={{ margin: 0 }}>Prix sur demande</p>}
+            <p className="note">{t.seriesText[w.s]}</p>
+            {!w.sold && <p style={{ margin: 0 }}>{t.priceOnRequest}</p>}
             <div>
               <button className="btn" type="button" onClick={ask}>
-                {w.sold ? "Demander une œuvre similaire" : "Demander cette œuvre"}
+                {w.sold ? t.askSimilar : t.ask}
               </button>
             </div>
           </div>

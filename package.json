@@ -9,10 +9,13 @@
     "lint": "eslint",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "assets:upload": "bash scripts/upload-assets.sh",
-    "assets:sizes": "node scripts/gen-image-sizes.mjs"  },
+    "assets:sizes": "node scripts/gen-image-sizes.mjs"
+  },
   "dependencies": {
+    "@formatjs/intl-localematcher": "^0.10.4",
     "@gsap/react": "2.1.2",
     "gsap": "3.15.1",
+    "negotiator": "^1.1.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -20,6 +23,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/negotiator": "^0.6.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

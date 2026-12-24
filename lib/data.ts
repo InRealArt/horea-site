@@ -1,34 +1,31 @@
 // Données extraites de l'artifact HORÉA.
-export type Work = { id: string; s: "cathedrale" | "belle" | "opera"; t: string; sub: string; m: string; d: string; sold?: number };
-export type Press = { ty: string; im?: string; vert?: number; top?: number; m: string; d: string; t: string; x: string; u: string; a: string };
-export type FormField = [id: string, label: string, type: "text" | "email" | "tel" | "select" | "textarea", required: 0 | 1];
-export type FormDef = { n: string; info?: number; nl?: number; f: FormField[] };
-export type CvEntry = [year: string, text: string, top?: 1];
+export type Work = { id: string; s: "cathedrale" | "belle" | "opera"; t: string; m: "oil" | "mixed" | "mirror"; d: string; sold?: number };
+export type Press = { id: "ornorme2012" | "ornorme2017" | "alsace20" | "topmusic" | "reflets" | "dna" | "ici" | "tchapp"; kind: "magazine" | "tv" | "radio" | "review" | "press" | "video"; im?: string; vert?: number; top?: number; d: string; t: string; u: string };
+export type FormField = [id: string, type: "text" | "email" | "tel" | "select" | "textarea", required: 0 | 1];
+export type FormDef = { info?: number; nl?: number; f: FormField[] };
 
 export const W: Work[] = [
-{id:"vertige-h",s:"cathedrale",t:"Vertige",sub:"Cathédrale de Strasbourg",m:"Huile sur toile",d:"197 × 95 cm"},
-{id:"construction-h",s:"cathedrale",t:"Construction",sub:"Cathédrale de Strasbourg",m:"Huile sur toile",d:"197 × 95 cm"},
-{id:"cath-jaune-h",s:"cathedrale",t:"Lumière",sub:"Cathédrale de Strasbourg",m:"Huile sur toile",d:"197 × 95 cm"},
-{id:"belle-bleu-h",s:"belle",t:"Grace",sub:"La [Re]Belle Strasbourgeoise",m:"Huile sur toile",d:"120 × 120 cm"},
-{id:"cath-rose2-h",s:"cathedrale",t:"Pinky",sub:"Cathédrale de Strasbourg",m:"Huile sur toile",d:"120 × 120 cm"},
-{id:"belle-rouge",s:"belle",t:"La Cavalière",sub:"La [Re]Belle Strasbourgeoise",m:"Technique mixte sur Dibond",d:"120 × 80 cm"},
-{id:"cath-bleu-vertical-h",s:"cathedrale",t:"Face à la Dame",sub:"Cathédrale de Strasbourg",m:"Huile sur toile",d:"197 × 95 cm"},
-{id:"belle-orange-h",s:"belle",t:"Chess / La dame, le cavalier et le fou",sub:"La [Re]Belle Strasbourgeoise",m:"Huile sur toile",d:"120 × 120 cm"},
-{id:"cath-rouge",s:"cathedrale",t:"Émotion",sub:"Cathédrale de Strasbourg",m:"Technique mixte sur Dibond",d:"120 × 80 cm"},
-{id:"belle-rose-h",s:"belle",t:"La First",sub:"La [Re]Belle Strasbourgeoise",m:"Huile sur toile",d:"160 × 95 cm"},
-{id:"cath-turquoise-h",s:"cathedrale",t:"Rayon vert",sub:"Cathédrale de Strasbourg",m:"Huile sur toile",d:"120 × 80 cm"},
-{id:"belle-gris-h",s:"belle",t:"[Re]Père",sub:"La [Re]Belle Strasbourgeoise",m:"Huile sur toile",d:"150 × 120 cm"},
-{id:"cath-bleu-h",s:"cathedrale",t:"Blue",sub:"Cathédrale de Strasbourg",m:"Huile sur toile",d:"120 × 80 cm"},
-{id:"belle-vert-h",s:"belle",t:"Promenade",sub:"La [Re]Belle Strasbourgeoise",m:"Huile sur toile",d:"120 × 120 cm"},
-{id:"belle-brun-h",s:"belle",t:"[Rê]ve d’une promenade sous les sakuras",sub:"La [Re]Belle Strasbourgeoise",m:"Huile sur toile",d:"150 × 120 cm"},
-{id:"belle-noire-vendu-h",s:"belle",t:"La [Re]Belle Strasbourgeoise",sub:"Vendu",m:"Huile sur toile",d:"120 × 120 cm",sold:1},
-{id:"belle-rose-orange-vendu",s:"belle",t:"La [Re]Belle Strasbourgeoise",sub:"Vendu",m:"Huile sur toile",d:"1 m²",sold:1},
-{id:"opera-premiere",s:"opera",t:"La Première",sub:"Opéra national du Rhin",m:"Impression sur Dibond miroir or",d:"1 m²"},
-{id:"opera-fauteuils",s:"opera",t:"Corps à corps",sub:"Opéra national du Rhin",m:"Impression sur Dibond miroir or",d:"1 m²"},
-{id:"opera-scene-or-cadre2",s:"opera",t:"La Scène",sub:"Opéra national du Rhin",m:"Impression sur Dibond miroir or",d:"1 m²"},
-{id:"opera-salle-cadre2",s:"opera",t:"Le Lustre",sub:"Opéra national du Rhin",m:"Impression sur Dibond miroir or",d:"1 m²"}];
-export const SER: Record<string, string> = {tout:"Toutes",cathedrale:"Cathédrale de Strasbourg",belle:"La [Re]Belle Strasbourgeoise",opera:"Opéra national du Rhin"};
-export const SERTXT: Record<string, string> = {cathedrale:"La Cathédrale de Strasbourg, joyau de l’architecture gothique dans lequel l’artiste puise son inspiration. La beauté de ses dentelles de grès, la complexité de ses lignes et la puissance de sa flèche lui offrent un prétexte idéal pour aborder ce sujet avec audace technique et inspiration.",belle:"Œuvre emblématique peinte par Nicolas de Largillière en 1703, La Belle Strasbourgeoise s’est présentée à l’artiste comme un défi : la [Re]visiter en la déshabillant, lui offrant ainsi une nouvelle collection de matières, de couleurs et d’éclats. L’artiste la projette dans l’atelier comme dans une chambre d’enfant où l’on s’amuse avec sa poupée. Le regard est traité de telle manière que sa présence en est troublante, ne laissant personne indifférent. Chacun y reconnaît un visage familier, une [Re]belle qui vibre en nous, qui influence nos émotions. Car nous avons tous une rebelle dans notre vie, qui se confond avec ce que nous sommes aujourd’hui…",opera:"Impression sur Dibond miroir or."};
+{id:"vertige-h",s:"cathedrale",t:"Vertige",m:"oil",d:"197 × 95 cm"},
+{id:"construction-h",s:"cathedrale",t:"Construction",m:"oil",d:"197 × 95 cm"},
+{id:"cath-jaune-h",s:"cathedrale",t:"Lumière",m:"oil",d:"197 × 95 cm"},
+{id:"belle-bleu-h",s:"belle",t:"Grace",m:"oil",d:"120 × 120 cm"},
+{id:"cath-rose2-h",s:"cathedrale",t:"Pinky",m:"oil",d:"120 × 120 cm"},
+{id:"belle-rouge",s:"belle",t:"La Cavalière",m:"mixed",d:"120 × 80 cm"},
+{id:"cath-bleu-vertical-h",s:"cathedrale",t:"Face à la Dame",m:"oil",d:"197 × 95 cm"},
+{id:"belle-orange-h",s:"belle",t:"Chess / La dame, le cavalier et le fou",m:"oil",d:"120 × 120 cm"},
+{id:"cath-rouge",s:"cathedrale",t:"Émotion",m:"mixed",d:"120 × 80 cm"},
+{id:"belle-rose-h",s:"belle",t:"La First",m:"oil",d:"160 × 95 cm"},
+{id:"cath-turquoise-h",s:"cathedrale",t:"Rayon vert",m:"oil",d:"120 × 80 cm"},
+{id:"belle-gris-h",s:"belle",t:"[Re]Père",m:"oil",d:"150 × 120 cm"},
+{id:"cath-bleu-h",s:"cathedrale",t:"Blue",m:"oil",d:"120 × 80 cm"},
+{id:"belle-vert-h",s:"belle",t:"Promenade",m:"oil",d:"120 × 120 cm"},
+{id:"belle-brun-h",s:"belle",t:"[Rê]ve d’une promenade sous les sakuras",m:"oil",d:"150 × 120 cm"},
+{id:"belle-noire-vendu-h",s:"belle",t:"La [Re]Belle Strasbourgeoise",m:"oil",d:"120 × 120 cm",sold:1},
+{id:"belle-rose-orange-vendu",s:"belle",t:"La [Re]Belle Strasbourgeoise",m:"oil",d:"1 m²",sold:1},
+{id:"opera-premiere",s:"opera",t:"La Première",m:"mirror",d:"1 m²"},
+{id:"opera-fauteuils",s:"opera",t:"Corps à corps",m:"mirror",d:"1 m²"},
+{id:"opera-scene-or-cadre2",s:"opera",t:"La Scène",m:"mirror",d:"1 m²"},
+{id:"opera-salle-cadre2",s:"opera",t:"Le Lustre",m:"mirror",d:"1 m²"}];
 export const WX: Record<string, string> = {"vertige-h":"Cathédrale de Strasbourg<br>197 × 95 cm, huile sur toile<br>Prix Le Livre d’Art, Salon d’Automne 2026","belle-bleu-h":"120 × 120 cm, huile sur toile<br>Collection La [Re]Belle Strasbourgeoise"};
 export const RT: Record<string, number> = {"belle-noire-vendu-h": 0.991, "cath-turquoise-h": 0.667, "cath-bleu-h": 0.667, "belle-vert-h": 0.997, "opera-salle-cadre2": 0.994, "cath-jaune-h": 0.501, "opera-premiere": 1.0, "construction-h": 0.497, "portrait": 0.792, "opera-scene-or-cadre": 1.0, "belle-bleu-h": 0.999, "cath-rose2-h": 1.003, "belle-rose-h": 0.6, "belle-gris-h": 0.809, "opera-scene-or": 1.0, "cath-bleu-vertical-h": 0.5, "cath-rouge": 0.704, "belle-rouge": 0.678, "opera-scene-bleu": 1.0, "opera-salle-cadre": 0.994, "opera-salle": 0.994, "opera-scene-or-cadre2": 1.0, "belle-orange-h": 0.999, "belle-brun-h": 0.801, "opera-fauteuils": 0.997, "vertige-h": 0.488, "belle-rose-orange-vendu": 0.989};
 export const GR: Record<string, string[][]> = {cathedrale:[["vertige-h","construction-h","cath-jaune-h","cath-bleu-vertical-h"],["cath-rose2-h","cath-rouge","cath-turquoise-h","cath-bleu-h"]],belle:[["belle-gris-h","belle-rose-h","belle-brun-h"],["belle-bleu-h","belle-rouge","belle-orange-h"],["belle-vert-h","belle-noire-vendu-h"]]};
@@ -39,28 +36,21 @@ export const workLabel = (w: Work): string => (W.filter((x) => x.t === w.t).leng
 export const SALLES: [string, string][] = [["cathedrale", "salle-cathedrale"], ["opera", "salle-opera"], ["belle", "salle-rebelle"]];
 export const WALL_IDS = ["cath-jaune-h", "belle-rouge", "opera-premiere", "vertige-h", "belle-rose-h", "opera-salle-cadre2"];
 export const OPERA_IDS = ["opera-salle-cadre2", "opera-premiere", "opera-scene-or-cadre2", "opera-fauteuils"];
-export const CV1: CvEntry[] = [["2027","Sélectionnée pour Art Capital, Salon des Artistes Français, Grand Palais, Paris",1],["2026","Prix Le Livre d’Art, Salon d’Automne, place de la Concorde, Paris",1],["2025","Salon d’Automne, place de la Concorde, Paris"],["2023","Salon Métamorphose, Halle des Blancs-Manteaux, Paris"],["2022","Expo4Art, Halle des Blancs-Manteaux, Paris"],["2021","« La [Re]Belle Strasbourgeoise »|Présentation de la première collection, interprétation contemporaine de La Belle Strasbourgeoise de Nicolas de Largillière (1703), Atelier-Galerie HORÉA, Strasbourg"],["2015 – 2026","Création d’un Atelier-Galerie d’exception en plein cœur de Strasbourg, à deux pas de la cathédrale, dans une cour classée monument historique. Un lieu culturel incontournable. Expositions personnelles, Atelier-Galerie HORÉA, Strasbourg"],["2014","Galerie du Triangle, Lyon"],["2012","Galerie des Brotteaux, Lyon"],["2010","Galerie Rempart, Eguisheim"],["2008","Galerie 13 Bis, Saint-Pierre, La Réunion"],["2006","Galerie des Tropiques, Papeete, Tahiti"],["1999 – 2006","Foire d’art contemporain de Bastille, Paris"],["1998 – 2014","Ateliers Ouverts, Strasbourg"],["1998","« Pente »|Exposition, L’Aubette, Strasbourg"]];
-export const CV2: CvEntry[] = [["2019","« Ballerines, l’Échappé des Cathédrales »|La Nuit des Cathédrales, événement européen : exposition de 16 sculptures en métal laquées à la peinture carrosserie, Cathédrale de Strasbourg"],["2019","Inauguration de la nouvelle boutique de la Cathédrale : exposition d’œuvres monumentales présentées et déclinées en objets commerciaux, Échoppe Saint-Michel, Cathédrale de Strasbourg"],["2015","« Salon des Cathédrales d’HORÉA »|Pour honorer le millénaire de la Cathédrale, un salon a été dédié à l’artiste dans ce restaurant renommé situé à ses pieds, Le Tire-Bouchon, Strasbourg"],["2013","La Nuit des Cathédrales, événement européen : exposition de 18 peintures monumentales au cœur de l’édifice, Cathédrale de Strasbourg"],["2012","« Les Cathédrales et l’Ivresse »|Exposition de la première collection, Opéra national du Rhin, Strasbourg"]];
-export const CV3: CvEntry[] = [["2009","★ Artiste choisie pour décorer la chambre de Barack Obama lors du sommet de l’OTAN et de sa venue à Strasbourg, Hilton Strasbourg"],["2010 – 2026","★ Artiste attitrée du restaurant gastronomique, Le Crocodile, Strasbourg"],["2014 – 2026","Œuvre exposée, Buerehiesel, Strasbourg"],["2012 – 2024","Pavillon Christofle, Strasbourg"],["2016 – 2019","BoConcept, Strasbourg"],["2008 – 2015","Roche Bobois, Strasbourg et Île de la Réunion"]];
+// Titres d’articles : laissés dans leur langue d’origine. Résumés et liens sont dans les dictionnaires.
 export const PR: Press[] = [
-{ty:"Magazine",im:"pr-ornorme2012",vert:1,m:"Or Norme",d:"2012",t:"HORÉA, ivre des cathédrales",x:"Exposition de sa première collection, « Les Cathédrales et l’Ivresse », peintures monumentales à l’Opéra national du Rhin.",u:"img/pr-ornorme2012-article.webp",a:"Lire l’article"},
-{ty:"Magazine",im:"pr-ornorme",m:"Or Norme, par Jean-Luc Fournier",d:"2017",t:"« Je quitte mon bac à sable… »",x:"HORÉA quitte son atelier de la rue de Molsheim pour son atelier-galerie de la rue des Juifs.",u:"https://ornorme.fr/articles/horea/",a:"Lire l’article"},
-{ty:"Télévision",im:"pr-ballerines",vert:1,m:"Alsace 20, interview de Lionel Augier",d:"2019",t:"Ballerines, l’Échappé des Cathédrales",x:"HORÉA présente son exposition de la Nuit des Cathédrales.",u:"https://www.youtube.com/watch?v=Zsw5si_0do4",a:"Voir la vidéo"},
-{ty:"Radio",im:"pr-topmusic",m:"Top Music",d:"2019",t:"La Nuit des cathédrales à Strasbourg",x:"Les 16 sculptures en acier « Ballerines, l’Échappé des Cathédrales », reliant la cathédrale et l’Opéra national du Rhin.",u:"https://www.topmusic.fr/actu/1559-la-nuit-des-cathedrales-a-strasbourg.html",a:"Lire l’article"},
-{ty:"Revue",im:"pr-reflets",m:"Revue Reflets n° 31",d:"2019",t:"Confidence d’artiste : Horéa, artiste plasticienne",x:"Portrait réalisé dans l’atelier-galerie : la démarche, la matière, l’engagement associatif.",u:"https://revue-reflets.org/horea-artiste-plasticienne/",a:"Lire l’article"},
-{ty:"Presse",im:"pr-dna",m:"DNA, Dernières Nouvelles d’Alsace",d:"2021",t:"HORÉA à la Maison mère",x:"Les cathédrales d’HORÉA exposées à l’Échoppe Saint-Michel, la boutique de la cathédrale de Strasbourg.",u:"https://www.dna.fr/culture-loisirs/2021/01/30/les-cathedrales-d-horea-exposees-a-l-echoppe",a:"Lire l’article"},
-{ty:"Radio",im:"pr-ici",m:"ICI Alsace (France Bleu)",d:"",t:"Horéa se trouve aussi dans la boutique de la cathédrale",x:"Reportage à l’Échoppe Saint-Michel, où les œuvres d’HORÉA sont exposées et déclinées en objets.",u:"https://www.ici.fr/emissions/cote-culture-comptez-sur-nous-en-alsace/alsace/horea-artiste-plasticienne-strasbourgeoise-se-trouve-aussi-dans-la-boutique-de-la-cathedrale",a:"Lire et écouter"},
-{ty:"Vidéo",im:"pr-tchapp",m:"Tchapp",d:"",t:"Horéa, artiste à Strasbourg",x:"Rencontre filmée à l’occasion de la Journée internationale des droits des femmes.",u:"https://www.youtube.com/watch?v=6jPZY_EcPWQ",a:"Voir la vidéo"}];
-export const FAQ: [string, string][] = [
-["Comment connaître le prix d’une œuvre ?","Les prix sont communiqués sur demande : utilisez le bouton « Demander cette œuvre » dans la fiche de chaque œuvre ou le formulaire de contact. Certaines œuvres, mais pas toutes, sont également proposées sur la boutique en ligne <a href=\"https://alsace-rebelle.com\" target=\"_blank\" rel=\"noopener\">alsace-rebelle.com</a>."],
-["Puis-je voir les œuvres avant d’acheter ?","Oui. L’atelier-galerie se visite sur rendez-vous, au 11 rue des Juifs à Strasbourg, au pied de la cathédrale, dans une magnifique cour classée monument historique. À distance, des photos ou une vidéo de l’œuvre peuvent vous être envoyées, si cela vous intéresse."],
-["Réalisez-vous des œuvres sur commande ?","Oui, quels que soient les formats. Un échange direct avec l’artiste est possible par e-mail, à <a href=\"mailto:horeagalerie@gmail.com\">horeagalerie@gmail.com</a> : vous pourrez y préciser le format, vos souhaits et tous les détails de votre commande."],
-["Les œuvres sont-elles signées et authentifiées ?","Chaque œuvre originale est signée et accompagnée d’un certificat d’authenticité."],
-["Livrez-vous en France et à l’étranger ?","Les œuvres sont emballées avec soin et expédiées en France comme à l’international, sur devis. Le retrait à l’atelier est également possible."]];
+{id:"ornorme2012",kind:"magazine",im:"pr-ornorme2012",vert:1,d:"2012",t:"HORÉA, ivre des cathédrales",u:"img/pr-ornorme2012-article.webp"},
+{id:"ornorme2017",kind:"magazine",im:"pr-ornorme",d:"2017",t:"« Je quitte mon bac à sable… »",u:"https://ornorme.fr/articles/horea/"},
+{id:"alsace20",kind:"tv",im:"pr-ballerines",vert:1,d:"2019",t:"Ballerines, l’Échappé des Cathédrales",u:"https://www.youtube.com/watch?v=Zsw5si_0do4"},
+{id:"topmusic",kind:"radio",im:"pr-topmusic",d:"2019",t:"La Nuit des cathédrales à Strasbourg",u:"https://www.topmusic.fr/actu/1559-la-nuit-des-cathedrales-a-strasbourg.html"},
+{id:"reflets",kind:"review",im:"pr-reflets",d:"2019",t:"Confidence d’artiste : Horéa, artiste plasticienne",u:"https://revue-reflets.org/horea-artiste-plasticienne/"},
+{id:"dna",kind:"press",im:"pr-dna",d:"2021",t:"HORÉA à la Maison mère",u:"https://www.dna.fr/culture-loisirs/2021/01/30/les-cathedrales-d-horea-exposees-a-l-echoppe"},
+{id:"ici",kind:"radio",im:"pr-ici",d:"",t:"Horéa se trouve aussi dans la boutique de la cathédrale",u:"https://www.ici.fr/emissions/cote-culture-comptez-sur-nous-en-alsace/alsace/horea-artiste-plasticienne-strasbourgeoise-se-trouve-aussi-dans-la-boutique-de-la-cathedrale"},
+{id:"tchapp",kind:"video",im:"pr-tchapp",d:"",t:"Horéa, artiste à Strasbourg",u:"https://www.youtube.com/watch?v=6jPZY_EcPWQ"}];
 export const FORMS: Record<string, FormDef> = {
-acq:{n:"Acquisition",f:[["nom","Prénom et nom","text",1],["email","E-mail","email",1],["oeuvre","Œuvre souhaitée","select",0],["tel","Téléphone","tel",0],["msg","Message","textarea",0]]},
-cmd:{n:"Commande",f:[["nom","Prénom et nom","text",1],["email","E-mail","email",1],["lieu","Lieu (salon, hôtel, bureaux…)","text",0],["format","Format souhaité","text",0],["delai","Délai","text",0],["msg","Votre projet","textarea",1]]},
-pro:{n:"Galeries et presse",f:[["nom","Prénom et nom","text",1],["email","E-mail","email",1],["structure","Galerie, média ou institution","text",1],["msg","Votre demande","textarea",1]]},
-fisc:{n:"Défiscalisation",info:1,f:[["nom","Prénom et nom","text",1],["structure","Entreprise","text",1],["email","E-mail","email",1],["msg","Votre demande","textarea",1]]}, news:{n:"Newsletter",nl:1,f:[["nom","Prénom et nom","text",0],["email","E-mail","email",1],["tel","Téléphone","tel",0],["ville","Ville","text",0]]}};
+acq:{f:[["nom","text",1],["email","email",1],["oeuvre","select",0],["tel","tel",0],["msg","textarea",0]]},
+cmd:{f:[["nom","text",1],["email","email",1],["lieu","text",0],["format","text",0],["delai","text",0],["msg","textarea",1]]},
+pro:{f:[["nom","text",1],["email","email",1],["structure","text",1],["msg","textarea",1]]},
+fisc:{info:1,f:[["nom","text",1],["structure","text",1],["email","email",1],["msg","textarea",1]]},
+news:{nl:1,f:[["nom","text",0],["email","email",1],["tel","tel",0],["ville","text",0]]}};
 export const BRANDS = ["Hilton","Heineken","Adidas","PwC","Eiffage Énergie","Cuisines Schmidt","|","Pequignet","Schutzenberger","Pavillon Christofle","3B Immobilier","Diehl Metering"];
-export const SCULPT_ROWS: { src: string; flex: string; v?: boolean; alt?: string }[][] = [[{src:"sc-villa-sturm",flex:"1.5120"},{src:"sc-ensemble",flex:"1.4993"},{src:"sc-ballerines-nef",flex:"1.0000"}],[{src:"sc-affiche",flex:"0.6723",v:true},{src:"sc-structure",flex:"0.6667",v:true},{src:"sc-ballerine-rouge",flex:"0.6640",v:true},{src:"sc-danse-cathedrale",flex:"0.7500",v:true},{src:"sc-detail-rouge",flex:"0.7500",v:true},{src:"sc-portrait-nb",flex:"0.8264",v:true,alt:"HORÉA lors de l’exposition des Ballerines"},{src:"sc-ballerines-nb",flex:"1.2870"}],[{src:"sc-cathedrale",flex:"1.4993"},{src:"sc-detail-cuivre",flex:"1.4993"},{src:"sc-detail-rose",flex:"1.0000"}]];
+export const SCULPT_ROWS: { src: string; flex: string; v?: boolean; show?: boolean }[][] = [[{src:"sc-villa-sturm",flex:"1.5120"},{src:"sc-ensemble",flex:"1.4993"},{src:"sc-ballerines-nef",flex:"1.0000"}],[{src:"sc-affiche",flex:"0.6723",v:true},{src:"sc-structure",flex:"0.6667",v:true},{src:"sc-ballerine-rouge",flex:"0.6640",v:true},{src:"sc-danse-cathedrale",flex:"0.7500",v:true},{src:"sc-detail-rouge",flex:"0.7500",v:true},{src:"sc-portrait-nb",flex:"0.8264",v:true,show:true},{src:"sc-ballerines-nb",flex:"1.2870"}],[{src:"sc-cathedrale",flex:"1.4993"},{src:"sc-detail-cuivre",flex:"1.4993"},{src:"sc-detail-rose",flex:"1.0000"}]];

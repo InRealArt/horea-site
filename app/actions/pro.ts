@@ -3,6 +3,7 @@
 import { headers } from 'next/headers'
 import { parseServerEnv } from '@/lib/env'
 import { handleForm } from '@/lib/forms/action'
+import { languageField } from '@/lib/forms/language'
 import { makeSender } from '@/lib/forms/mail'
 import { buildFormSchema, type FieldDef } from '@/lib/forms/schema'
 import type { FormState } from '@/lib/forms/state'
@@ -13,6 +14,7 @@ const fields: FieldDef[] = [
   {"name":"email","type":"email","required":true,"max":254,"label":"E-mail"},
   {"name":"structure","type":"text","required":true,"max":200,"label":"Galerie, média ou institution"},
   {"name":"msg","type":"textarea","required":true,"max":3000,"label":"Votre demande"},
+  languageField,
   {"name":"consent","type":"consent","required":true,"max":3,"label":"Consentement"},
 ]
 
@@ -54,7 +56,7 @@ export async function submitPro(_previous: FormState, formData: FormData): Promi
       to: env.CONTACT_TO,
       subject: "Site HORÉA : Galeries et presse",
       replyToField: "email",
-      labels: {"nom":"Prénom et nom","email":"E-mail","structure":"Galerie, média ou institution","msg":"Votre demande","consent":"Consentement"},
+      labels: {"nom":"Prénom et nom","email":"E-mail","structure":"Galerie, média ou institution","msg":"Votre demande","consent":"Consentement","langue":languageField.label!},
       checkboxes: ["consent"],
     }),
   })

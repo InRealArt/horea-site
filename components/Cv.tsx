@@ -1,6 +1,9 @@
+import { getDictionary } from "@/app/[lang]/dictionaries";
 import { SplitText } from "@/components/motion/SplitText";
 import { Reveal } from "@/components/motion/Reveal";
-import { BRANDS, CV1, CV2, CV3, type CvEntry } from "@/lib/data";
+import { BRANDS } from "@/lib/data";
+
+type CvEntry = { year: string; text: string; top?: boolean };
 
 function Fmt({ text }: { text: string }) {
   return (
@@ -8,8 +11,8 @@ function Fmt({ text }: { text: string }) {
       {text.split("|").map((seg, i) => (
         <span key={i}>
           {i > 0 && <br />}
-          {seg.split(/(«[^»]*»)/).map((p, j) =>
-            p.startsWith("«") ? <span className="ti" key={j}>{p}</span> : p
+          {seg.split(/(«[^»]*»|“[^”]*”)/).map((p, j) =>
+            p.startsWith("«") || p.startsWith("“") ? <span className="ti" key={j}>{p}</span> : p
           )}
         </span>
       ))}
@@ -20,38 +23,39 @@ function Fmt({ text }: { text: string }) {
 function List({ items }: { items: CvEntry[] }) {
   return (
     <ol>
-      {items.map(([y, t, top], i) => (
+      {items.map(({ year, text, top }, i) => (
         <li key={i} className={top ? "top" : undefined}>
-          <b>{y}</b>
-          <span><Fmt text={t} /></span>
+          <b>{year}</b>
+          <span><Fmt text={text} /></span>
         </li>
       ))}
     </ol>
   );
 }
 
-export default function Cv() {
+export default async function Cv() {
+  const { cv: t } = await getDictionary();
   return (
     <section className="band" id="parcours">
       <div className="in">
         <div className="head">
-          <SplitText text="Parcours" />
-          <a className="btn ghost" href="#contact">Recevoir le dossier complet</a>
+          <SplitText text={t.title} />
+          <a className="btn ghost" href="#contact">{t.dossier}</a>
         </div>
         <div className="cv">
           <Reveal>
-            <h3>Expositions et salons</h3>
-            <List items={CV1} />
+            <h3>{t.exhibitionsTitle}</h3>
+            <List items={t.exhibitions} />
           </Reveal>
           <Reveal delay={0.1}>
-            <h3>Cathédrale de Strasbourg</h3>
-            <List items={CV2} />
-            <h3>Collaborations</h3>
-            <List items={CV3} />
+            <h3>{t.cathedralTitle}</h3>
+            <List items={t.cathedral} />
+            <h3>{t.collaborationsTitle}</h3>
+            <List items={t.collaborations} />
           </Reveal>
         </div>
         <Reveal className="brands-wrap">
-          <p className="bt">Sollicitée par de grandes enseignes</p>
+          <p className="bt">{t.brandsTitle}</p>
           <div className="brands">
             {BRANDS.map((b, i) => (b === "|" ? <i className="br" key={i} /> : <span key={b}>{b}</span>))}
           </div>
